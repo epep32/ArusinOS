@@ -23,9 +23,19 @@ path-include=/usr/share/locale/ms/*
 EOF
 
 apt-get update
-# shellcheck disable=SC2046
-apt-get install -y --no-install-recommends \
-  $(grep -v '^#' /tmp/packages.txt | grep -v '^$')
+# Satu paket salah nama tidak boleh membunuh seluruh ISO: cek dulu,
+# yang tidak ada di noble dilewati dengan peringatan jelas di log.
+PKGS=""
+for p in $(grep -v '^#' /tmp/packages.txt | grep -v '^$'); do
+  if apt-cache show "$p" >/dev/null 2>&1; then
+    PKGS="$PKGS $p"
+  else
+    echo "::warning::paket $p tidak ada di $SUITE, dilewati"
+  fi
+done
+echo "paket dipasang:$PKGS"
+# shellcheck disable=SC2086
+apt-get install -y --no-install-recommends $PKGS
 
 # ArusOS Welcome dari .deb CI kalau ada
 if [ -f /tmp/arusos-welcome.deb ]; then

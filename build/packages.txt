@@ -64,7 +64,7 @@ libwebkit2gtk-4.1-0
 libgtk-3-0t64
 # installer grafis
 calamares
-calamares-settings-ubuntu
+calamares-settings-ubuntu-common
 grub-efi-amd64-signed
 shim-signed
 grub-pc-bin

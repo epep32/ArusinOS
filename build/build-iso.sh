@@ -3,6 +3,7 @@
 # Jalan di GitHub Actions ubuntu runner (root) atau lokal Ubuntu/Debian.
 # Hasil: work/arusos-<versi>-amd64.iso + .sha256
 set -euo pipefail
+trap 'echo "::error::build-iso gagal di baris $LINENO: $BASH_COMMAND"' ERR
 
 VERSION="${ARUSOS_VERSION:-0.1.0}"
 SUITE="${ARUSOS_SUITE:-noble}"

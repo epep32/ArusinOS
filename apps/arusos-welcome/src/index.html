@@ -25,13 +25,34 @@
         border-radius:10px;padding:16px 18px;font-size:14px;line-height:1.7}
   .info b{color:var(--teal-bright)}
   #msg{margin-top:14px;color:var(--teal-bright);min-height:20px;font-size:14px}
+  /* animasi sambutan ringan: transform/opacity saja, selesai <2 detik */
+  @keyframes arus-masuk{from{opacity:0;transform:translateY(14px)}
+                        to{opacity:1;transform:translateY(0)}}
+  @keyframes arus-alir{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+  .logo{animation:arus-masuk .7s ease-out both}
+  .flow path{stroke-dasharray:240;animation:arus-alir 1.4s ease-out both}
+  .flow path.l2{animation-delay:.15s;opacity:.75}
+  .flow path.l3{animation-delay:.3s;opacity:.5}
+  .flow path.l4{animation-delay:.45s;opacity:.32}
+  p.sub{animation:arus-masuk .7s .25s ease-out both}
+  .grid{animation:arus-masuk .7s .45s ease-out both}
+  .info{animation:arus-masuk .7s .65s ease-out both}
+  @media (prefers-reduced-motion:reduce){
+    .logo,p.sub,.grid,.info,.flow path{animation:none}
+  }
 </style>
 </head>
 <body>
   <h1 class="logo">ArusOS<span class="dot">.</span></h1>
-  <svg class="flow" width="220" height="18" viewBox="0 0 220 18">
-    <path d="M2 9 Q 32 1, 57 9 T 112 9 T 167 9 T 218 9" fill="none"
-          stroke="#35c4b5" stroke-width="3" stroke-linecap="round"/>
+  <svg class="flow" width="220" height="34" viewBox="0 0 220 34">
+    <path d="M2 6 Q 32 0, 57 6 T 112 6 T 167 6 T 218 6" fill="none"
+          stroke="#35c4b5" stroke-width="3.5" stroke-linecap="round"/>
+    <path class="l2" d="M2 14 Q 32 8, 57 14 T 112 14 T 167 14 T 218 14" fill="none"
+          stroke="#2aa79a" stroke-width="2.8" stroke-linecap="round"/>
+    <path class="l3" d="M2 22 Q 32 16, 57 22 T 112 22 T 167 22 T 218 22" fill="none"
+          stroke="#1d8578" stroke-width="2.1" stroke-linecap="round"/>
+    <path class="l4" d="M2 30 Q 32 24, 57 30 T 112 30 T 167 30 T 218 30" fill="none"
+          stroke="#0f766e" stroke-width="1.5" stroke-linecap="round"/>
   </svg>
   <p class="sub">selamat datang. ini sesi live, kamu bisa coba-coba dulu
   tanpa mengubah hard disk. kalau sudah cocok, install dari tombol di bawah.</p>
