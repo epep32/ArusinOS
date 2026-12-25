@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=ArusinOS
+Description=ArusinOS boot splash - teal sungai, flat
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/arusinos
+ScriptFile=/usr/share/plymouth/themes/arusinos/arusinos.script

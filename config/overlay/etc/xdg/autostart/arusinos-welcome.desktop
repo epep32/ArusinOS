@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ArusinOS Welcome
+Exec=arusinos-welcome
+Icon=arusinos
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=XFCE;

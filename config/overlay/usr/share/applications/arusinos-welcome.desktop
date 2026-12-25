@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ArusinOS Welcome
+Comment=Sambutan dan info sistem ArusinOS
+Exec=arusinos-welcome
+Icon=arusinos
+Categories=System;
+Terminal=false

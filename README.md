@@ -1,9 +1,9 @@
-# ArusOS.
+# ArusinOS.
 
 distro linux turunan **ubuntu** yang diracik seringan mungkin, buat pc jadul
 yang masih pengen hidup. warna utamanya teal sungai, sama kayak
 [Arus Browser](https://github.com/epep32/arus-browser): aksen `#35c4b5`
-di tema gelap, `#0f766e` di tema terang, logo teks **ArusOS.** dengan titik
+di tema gelap, `#0f766e` di tema terang, logo teks **ArusinOS.** dengan titik
 aksen dan garis aliran tipis. flat, tanpa gradasi, tanpa emoji, tanpa
 ai slop.
 
@@ -12,23 +12,23 @@ ai slop.
 - basis ubuntu 24.04 lts (noble), dirakit dari debootstrap minimal,
   bukan ubuntu desktop yang dibuang-buangin
 - desktop **xfce** dengan taskbar bawah mirip windows: tombol start
-  ArusOS di kiri, ikon terpin (arus, file manager, terminal,
+  ArusinOS di kiri, ikon terpin (arus, file manager, terminal,
   pengaturan), jam di kanan. flat gelap teal arus, bukan logo windows
 - tanpa snap, snapd di-pin biar nggak bisa nyusup masuk
 - zram aktif dari bawaan, biar ram kecil nggak langsung megap-megap
 - aplikasi ramping: thunar, terminal, mousepad, kalkulator, arsip,
   network manager buat wifi
-- **ArusOS Welcome**, aplikasi sambutan bawaan berbahasa rust (tauri):
+- **ArusinOS Welcome**, aplikasi sambutan bawaan berbahasa rust (tauri):
   info sistem, tombol install, buka arus, pengaturan dasar
 - **Arus Browser bawaan** (lihat catatan jujur di bawah), plus netsurf
   sebagai browser cadangan yang super ringan
 - installer grafis calamares, iso hybrid bisa boot uefi + bios lama
-- branding sendiri: os-release, hostname `arusos`, wallpaper prosedural,
+- branding sendiri: os-release, hostname `arusinos`, wallpaper prosedural,
   tema gtk/xfce, plymouth sederhana
 
 ## bahasa
 
-kayak ubuntu, bahasa bisa dipilih. bawaan ArusOS **bahasa indonesia**
+kayak ubuntu, bahasa bisa dipilih. bawaan ArusinOS **bahasa indonesia**
 (`id_ID.UTF-8`), lengkap dengan language pack indonesia buat desktop
 dan aplikasi gtk. bahasa inggris (`en_US.UTF-8`) dan melayu
 (`ms_MY.UTF-8`) juga sudah terpasang dan tinggal dipilih di
@@ -40,7 +40,7 @@ dari repo ubuntu, persis kayak di ubuntu.
 
 ## soal ram, jujur-jujuran
 
-ram minimum ArusOS: **2 gb**. itu angka realistis buat desktop xfce +
+ram minimum ArusinOS: **2 gb**. itu angka realistis buat desktop xfce +
 browser webkit dipakai harian, bukan angka marketing.
 
 - idle desktop xfce di racikan ini diperkirakan ratusan mb, jadi di
@@ -52,10 +52,10 @@ browser webkit dipakai harian, bukan angka marketing.
   keputusan alvino sendiri: "2 gb dah itu nya, ram di pakenya".
 - angka idle pastinya baru terbukti setelah dites di pc asli.
 
-## soal rust di ArusOS, jujur-jujuran
+## soal rust di ArusinOS, jujur-jujuran
 
-fondasi ArusOS tetap **ubuntu**: kernel linux, systemd, paket ubuntu.
-rust-nya ada di aplikasi bawaan: **ArusOS Welcome** (tauri, shell rust
+fondasi ArusinOS tetap **ubuntu**: kernel linux, systemd, paket ubuntu.
+rust-nya ada di aplikasi bawaan: **ArusinOS Welcome** (tauri, shell rust
 + webkit2gtk) dan **Arus Browser** (tauri juga). jadi ini bukan distro
 berkernel rust dan nggak diklaim begitu. yang rust adalah aplikasi
 bawaannya, fondasinya ubuntu.
@@ -70,7 +70,7 @@ extension chrome memang fitur windows/webview2).
 
 alur di ci: workflow clone repo arus, terapkan patch, build paket
 `.deb`, lalu .deb itu dimasukkan ke iso. **kalau build arus gagal**,
-iso tetap jadi tanpa arus, ada launcher `arusos-install-arus` yang
+iso tetap jadi tanpa arus, ada launcher `arusinos-install-arus` yang
 menjelaskan statusnya dan netsurf tetap tersedia. status arus bawaan
 baru terbukti setelah run ci pertama hijau, bukan sebelumnya.
 
@@ -92,11 +92,11 @@ sudo ./build/build-iso.sh
 
 ## kredit & lisensi
 
-ArusOS adalah racikan turunan ubuntu. ubuntu dan semua paket di
+ArusinOS adalah racikan turunan ubuntu. ubuntu dan semua paket di
 dalamnya tetap milik canonical dan para pengembangnya, dengan lisensi
 masing-masing. calamares, xfce, dan kawan-kawan juga begitu.
 
 yang dilisensikan MIT di repo ini cuma racikannya sendiri: skrip
-build, konfigurasi, tema, dan branding ArusOS. lihat `LICENSE`.
+build, konfigurasi, tema, dan branding ArusinOS. lihat `LICENSE`.
 
 terinspirasi semangatnya dari arus: kecil, enteng, jujur soal batasnya.

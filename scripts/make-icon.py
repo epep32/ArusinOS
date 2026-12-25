@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Logo ArusOS 512x512 prosedural: huruf A dari garis aliran teal tebal
+"""Logo ArusinOS 512x512 prosedural: huruf A dari garis aliran teal tebal
 di kotak gelap membulat, titik teal di kanan bawah A seperti Arus.
 Flat, tanpa gradasi. PNG stdlib saja (zlib+struct), tanpa PIL."""
 import math, os, struct, sys, zlib

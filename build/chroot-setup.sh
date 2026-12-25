@@ -16,7 +16,7 @@ deb http://archive.ubuntu.com/ubuntu $SUITE-security main universe multiverse
 EOF
 
 # hemat ruang: jangan simpan dokumentasi/man/locale non-id/en
-cat > /etc/dpkg/dpkg.cfg.d/01-arusos-nodoc <<'EOF'
+cat > /etc/dpkg/dpkg.cfg.d/01-arusinos-nodoc <<'EOF'
 path-exclude=/usr/share/doc/*
 path-include=/usr/share/doc/*/copyright
 path-exclude=/usr/share/man/*
@@ -39,19 +39,29 @@ for p in $(grep -v '^#' /tmp/packages.txt | grep -v '^$'); do
   fi
 done
 echo "paket dipasang:$PKGS"
-# unduhan 1 GB lebih: retry fetch, sekali lagi dengan --fix-missing
-# shellcheck disable=SC2086
-apt-get install -y --no-install-recommends \
-  -o Acquire::Retries=5 -o Acquire::http::Timeout=60 $PKGS || \
-apt-get install -y --no-install-recommends --fix-missing \
-  -o Acquire::Retries=5 -o Acquire::http::Timeout=60 $PKGS
+# unduhan 1 GB lebih: retry fetch, sekali lagi dengan --fix-missing.
+# kalau tetap gagal, baris E: apt dikeluarkan sebagai annotation error
+# biar penyebabnya terbaca dari halaman Actions, bukan nebak.
+pasang() {
+  # shellcheck disable=SC2086
+  apt-get install -y --no-install-recommends "$@" \
+    -o Acquire::Retries=5 -o Acquire::http::Timeout=60 $PKGS \
+    > /tmp/apt-install.log 2>&1
+}
+if ! pasang && ! pasang --fix-missing; then
+  grep -E '^E:|^dpkg: error|sub-process.*returned' /tmp/apt-install.log \
+    | tail -10 | while IFS= read -r baris; do echo "::error::apt: $baris"; done
+  tail -30 /tmp/apt-install.log
+  exit 100
+fi
+tail -5 /tmp/apt-install.log
 rm -f /usr/sbin/policy-rc.d
 
-# ArusOS Welcome dari .deb CI kalau ada
-if [ -f /tmp/arusos-welcome.deb ]; then
-  apt-get install -y --no-install-recommends /tmp/arusos-welcome.deb || \
-    echo "PERINGATAN: install ArusOS Welcome gagal, lanjut tanpanya"
-  rm -f /tmp/arusos-welcome.deb
+# ArusinOS Welcome dari .deb CI kalau ada
+if [ -f /tmp/arusinos-welcome.deb ]; then
+  apt-get install -y --no-install-recommends /tmp/arusinos-welcome.deb || \
+    echo "PERINGATAN: install ArusinOS Welcome gagal, lanjut tanpanya"
+  rm -f /tmp/arusinos-welcome.deb
 fi
 
 # Arus dari .deb CI kalau ada
@@ -79,8 +89,8 @@ systemctl enable NetworkManager lightdm 2>/dev/null || true
 systemctl disable apt-daily.timer apt-daily-upgrade.timer \
   man-db.timer 2>/dev/null || true
 
-# plymouth tema arusos
-plymouth-set-default-theme arusos 2>/dev/null || \
+# plymouth tema arusinos
+plymouth-set-default-theme arusinos 2>/dev/null || \
   plymouth-set-default-theme spinner 2>/dev/null || true
 
 # initramfs harus tahu casper + plymouth

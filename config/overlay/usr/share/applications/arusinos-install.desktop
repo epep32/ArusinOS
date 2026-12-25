@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install ArusinOS.
+Comment=Pasang ArusinOS ke hard disk
+Exec=pkexec calamares
+Icon=arusinos
+Categories=System;
+Terminal=false
