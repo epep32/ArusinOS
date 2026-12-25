@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <rect width="128" height="128" rx="24" fill="#161a1e"/>
-  <text x="64" y="66" font-family="DejaVu Sans, sans-serif" font-size="34"
-        font-weight="bold" fill="#e8ecef" text-anchor="middle">SihOS<tspan fill="#35c4b5">.</tspan></text>
-  <path d="M24 88 Q 44 76, 64 88 T 104 88" fill="none" stroke="#35c4b5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 75.8 27.7 A 20.5 20.5 0 1 0 64 65 A 20.5 20.5 0 1 1 47.2 95.3"
+        fill="none" stroke="#35c4b5" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="99.5" cy="102" r="7" fill="#35c4b5"/>
 </svg>

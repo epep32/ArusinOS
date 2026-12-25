@@ -1,25 +1,59 @@
 #!/usr/bin/env python3
-"""Ikon SihOS 512x512 prosedural: kotak gelap membulat + titik teal + aliran."""
-import math, struct, sys, zlib
+"""Logo SihOS 512x512 prosedural: huruf S dari garis aliran teal tebal
+di kotak gelap membulat, titik teal di ujung bawah S seperti Arus.
+Flat, tanpa gradasi. PNG stdlib saja (zlib+struct), tanpa PIL."""
+import math, os, struct, sys, zlib
+
 S = 512
-BG = (22, 26, 30); TEAL = (53, 196, 181); FG = (232, 236, 239)
+BG = (22, 26, 30)       # #161a1e
+TEAL = (53, 196, 181)   # #35c4b5 aksen arus
+
+def spine():
+    """Tulang huruf S: lengkung atas (kanan-atas ke tengah) +
+    lengkung bawah (tengah ke kiri-bawah)."""
+    pts = []
+    # lengkung atas: pusat (256,178), r=82, sudut -55deg turun ke 90deg lewat kiri
+    for i in range(121):
+        a = math.radians(-55 - i / 120.0 * 235)
+        pts.append((256 + 82 * math.cos(a), 178 + 82 * math.sin(a)))
+    # lengkung bawah: pusat (256,334), r=82, sudut -90deg naik ke 145deg lewat kanan
+    for i in range(121):
+        a = math.radians(-90 + i / 120.0 * 235)
+        pts.append((256 + 82 * math.cos(a), 334 + 82 * math.sin(a)))
+    return pts
+
 def main(out):
+    pts = spine()
+    mask = [[False] * S for _ in range(S)]
+    R = 35  # ketebalan garis S
+    for cx, cy in pts:
+        for dy in range(-R, R + 1):
+            y = int(cy) + dy
+            if not 0 <= y < S:
+                continue
+            dx = int(math.sqrt(R * R - dy * dy))
+            for x in range(max(0, int(cx) - dx), min(S, int(cx) + dx + 1)):
+                mask[y][x] = True
+    # titik teal di ujung bawah S, seperti titik Arus.
+    ex, ey = pts[-1]
+    dot_x, dot_y, dot_r = 398, 408, 28
     rows = []
+    rad = 96  # radius sudut kotak
     for y in range(S):
         row = bytearray()
         for x in range(S):
-            px = BG + (255,)
-            # titik aksen logo
-            if (x - 350) ** 2 + (y - 215) ** 2 < 34 ** 2:
-                px = TEAL + (255,)
-            # garis aliran
-            wy = 350 + 22 * math.sin(x / 55.0)
-            if 70 < x < 442 and abs(y - wy) < 9:
-                px = TEAL + (255,)
-            # batang huruf S kasar: dua blok fg
-            if 120 < x < 300 and (150 < y < 185 or 215 < y < 250):
-                px = FG + (255,)
-            row += bytes(px)
+            # di luar kotak membulat = transparan
+            qx = max(rad - x, x - (S - 1 - rad), 0)
+            qy = max(rad - y, y - (S - 1 - rad), 0)
+            if qx * qx + qy * qy > rad * rad:
+                row += b"\x00\x00\x00\x00"
+                continue
+            px = BG
+            if mask[y][x]:
+                px = TEAL
+            if (x - dot_x) ** 2 + (y - dot_y) ** 2 < dot_r ** 2:
+                px = TEAL
+            row += bytes(px) + b"\xff"
         rows.append(b"\x00" + bytes(row))
     raw = b"".join(rows)
     def chunk(tag, data):
@@ -29,8 +63,9 @@ def main(out):
     png += chunk(b"IHDR", struct.pack(">IIBBBBB", S, S, 8, 6, 0, 0, 0))
     png += chunk(b"IDAT", zlib.compress(raw, 6))
     png += chunk(b"IEND", b"")
-    import os; os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     open(out, "wb").write(png)
     print(f"icon: {out} ({len(png)} byte)")
+
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "icon.png")
