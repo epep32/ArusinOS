@@ -14,10 +14,10 @@ def main(out):
         row = bytearray()
         # garis aliran: 4 garis, makin ke bawah makin tipis dan makin tua
         lines = [
-            (H * 0.60, 0.0, 4, (53, 196, 181)),   # #35c4b5 paling terang, paling tebal
-            (H * 0.66, 0.7, 3, (38, 158, 148)),
-            (H * 0.72, 1.4, 2, (24, 120, 114)),
-            (H * 0.78, 2.1, 1, (15, 82, 80)),     # paling tua, paling tipis
+            (H * 0.58, 0.0, 7, (53, 196, 181)),   # #35c4b5 paling terang, paling tebal
+            (H * 0.65, 0.7, 6, (44, 176, 164)),
+            (H * 0.72, 1.4, 5, (35, 152, 143)),
+            (H * 0.79, 2.1, 4, (26, 126, 120)),   # paling tua, tetap kelihatan jelas
         ]
         waves = [[base + 26 * math.sin(x / 190.0 + phase) for x in range(W)]
                  for base, phase, _, _ in lines]

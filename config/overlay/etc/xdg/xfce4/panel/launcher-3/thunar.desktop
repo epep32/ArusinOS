@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=File Manager
+Exec=thunar
+Icon=org.xfce.thunar
+Categories=System;FileManager;
+Terminal=false

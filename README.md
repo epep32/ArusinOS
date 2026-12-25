@@ -11,7 +11,9 @@ ai slop.
 
 - basis ubuntu 24.04 lts (noble), dirakit dari debootstrap minimal,
   bukan ubuntu desktop yang dibuang-buangin
-- desktop **xfce**, nyaman dipakai dan jauh lebih ringan dari gnome/kde
+- desktop **xfce** dengan taskbar bawah mirip windows: tombol start
+  SihOS di kiri, ikon terpin (arus, file manager, terminal,
+  pengaturan), jam di kanan. flat gelap teal arus, bukan logo windows
 - tanpa snap, snapd di-pin biar nggak bisa nyusup masuk
 - zram aktif dari bawaan, biar ram kecil nggak langsung megap-megap
 - aplikasi ramping: thunar, terminal, mousepad, kalkulator, arsip,
