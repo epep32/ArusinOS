@@ -12,15 +12,21 @@ def main(out):
     rows = []
     for y in range(H):
         row = bytearray()
-        # garis aliran: tiga gelombang sinus tipis di sepertiga bawah
-        waves = [H * 0.62 + 26 * math.sin(x / 190.0) for x in range(W)]
-        waves2 = [H * 0.68 + 26 * math.sin(x / 190.0 + 0.9) for x in range(W)]
+        # garis aliran: 4 garis, makin ke bawah makin tipis dan makin tua
+        lines = [
+            (H * 0.60, 0.0, 4, (53, 196, 181)),   # #35c4b5 paling terang, paling tebal
+            (H * 0.66, 0.7, 3, (38, 158, 148)),
+            (H * 0.72, 1.4, 2, (24, 120, 114)),
+            (H * 0.78, 2.1, 1, (15, 82, 80)),     # paling tua, paling tipis
+        ]
+        waves = [[base + 26 * math.sin(x / 190.0 + phase) for x in range(W)]
+                 for base, phase, _, _ in lines]
         for x in range(W):
             px = BG
-            if abs(y - waves[x]) < 3:
-                px = TEAL
-            elif abs(y - waves2[x]) < 2:
-                px = TEAL_D
+            for (_, _, thick, color), wave in zip(lines, waves):
+                if abs(y - wave[x]) < thick:
+                    px = color
+                    break
             row += bytes(px)
         rows.append(b"\x00" + bytes(row))
     raw = b"".join(rows)
