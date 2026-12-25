@@ -49,8 +49,8 @@ pasang() {
     > /tmp/apt-install.log 2>&1
 }
 if ! pasang && ! pasang --fix-missing; then
-  grep -E '^E:|^dpkg: error|sub-process.*returned' /tmp/apt-install.log \
-    | tail -10 | while IFS= read -r baris; do echo "::error::apt: $baris"; done
+  grep -B3 -E '^E:|^dpkg: error|sub-process.*returned' /tmp/apt-install.log \
+    | tail -40 | while IFS= read -r baris; do echo "::error::apt: $baris"; done
   tail -30 /tmp/apt-install.log
   exit 100
 fi
