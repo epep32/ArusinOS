@@ -6,5 +6,5 @@
 echo "Arus Browser belum terpasang di ISO ini."
 echo "Build Arus Linux di CI gagal atau belum jalan."
 echo "Sementara pakai NetSurf (browser ringan) dari menu."
-echo "Detail: https://github.com/epep32/SihOS"
+echo "Detail: https://github.com/epep32/ArusOS"
 command -v netsurf-gtk >/dev/null && exec netsurf-gtk "$@"

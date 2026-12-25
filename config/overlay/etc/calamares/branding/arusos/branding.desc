@@ -12,10 +12,10 @@ strings:
   versionedName: ArusOS 0.1.0
   shortVersionedName: ArusOS 0.1.0
   bootloaderEntryName: ArusOS
-  productUrl: https://github.com/epep32/SihOS
-  supportUrl: https://github.com/epep32/SihOS/issues
-  knownIssuesUrl: https://github.com/epep32/SihOS/issues
-  releaseNotesUrl: https://github.com/epep32/SihOS/releases
+  productUrl: https://github.com/epep32/ArusOS
+  supportUrl: https://github.com/epep32/ArusOS/issues
+  knownIssuesUrl: https://github.com/epep32/ArusOS/issues
+  releaseNotesUrl: https://github.com/epep32/ArusOS/releases
 images:
   productLogo: "logo.png"
   productIcon: "logo.png"
