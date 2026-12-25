@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 # Jalan DI DALAM chroot. Jangan dijalankan di host.
 set -euo pipefail
+trap 'echo "::error::chroot-setup gagal di baris $LINENO: $BASH_COMMAND"' ERR
 SUITE="${1:-noble}"
 export DEBIAN_FRONTEND=noninteractive
+export NEEDRESTART_MODE=a
+# jangan start service di dalam chroot (postinst lightdm/dbus bisa gagal)
+printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d
+chmod +x /usr/sbin/policy-rc.d
 
 cat > /etc/apt/sources.list <<EOF
 deb http://archive.ubuntu.com/ubuntu $SUITE main universe multiverse
@@ -34,8 +39,13 @@ for p in $(grep -v '^#' /tmp/packages.txt | grep -v '^$'); do
   fi
 done
 echo "paket dipasang:$PKGS"
+# unduhan 1 GB lebih: retry fetch, sekali lagi dengan --fix-missing
 # shellcheck disable=SC2086
-apt-get install -y --no-install-recommends $PKGS
+apt-get install -y --no-install-recommends \
+  -o Acquire::Retries=5 -o Acquire::http::Timeout=60 $PKGS || \
+apt-get install -y --no-install-recommends --fix-missing \
+  -o Acquire::Retries=5 -o Acquire::http::Timeout=60 $PKGS
+rm -f /usr/sbin/policy-rc.d
 
 # ArusOS Welcome dari .deb CI kalau ada
 if [ -f /tmp/arusos-welcome.deb ]; then
