@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Arus Browser
+Comment=Browser ringan bershell Rust
+Exec=arus
+Icon=sihos
+Categories=Network;WebBrowser;
+Terminal=false

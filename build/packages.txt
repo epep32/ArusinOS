@@ -1,0 +1,73 @@
+# SihOS - daftar paket. target ram minimum 2 gb, tetap ramping.
+# kernel + live boot
+linux-image-generic
+casper
+memtest86+
+# init + dasar
+systemd-sysv
+dbus
+udev
+sudo
+locales
+console-setup
+keyboard-configuration
+# jaringan
+network-manager
+network-manager-gnome
+wpasupplicant
+iproute2
+iputils-ping
+ca-certificates
+curl
+# firmware: bikin iso gemuk, tapi tanpa ini wifi pc jadul mati
+linux-firmware
+# display + desktop XFCE (nyaman di 2 gb, jauh lebih ringan dari gnome)
+xserver-xorg-core
+xserver-xorg-input-libinput
+xserver-xorg-video-all
+lightdm
+lightdm-gtk-greeter
+xfce4
+xfce4-terminal
+thunar
+thunar-archive-plugin
+mousepad
+ristretto
+xfce4-taskmanager
+xfce4-screenshooter
+galculator
+xarchiver
+gvfs
+gvfs-backends
+udisks2
+policykit-1
+# font
+fonts-dejavu-core
+fonts-dejavu-extra
+fonts-noto-core
+# audio
+alsa-utils
+pulseaudio
+pavucontrol
+# browser cadangan ringan + dependensi arus/welcome (webkit2gtk)
+netsurf-gtk
+libwebkit2gtk-4.1-0
+libgtk-3-0t64
+# installer grafis
+calamares
+calamares-settings-ubuntu
+grub-efi-amd64-signed
+shim-signed
+grub-pc-bin
+efibootmgr
+os-prober
+# boot splash + zram
+plymouth
+plymouth-themes
+systemd-zram-generator
+# util
+htop
+nano
+less
+pciutils
+usbutils

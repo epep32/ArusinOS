@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=SihOS
+Description=SihOS boot splash - teal sungai, flat
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/sihos
+ScriptFile=/usr/share/plymouth/themes/sihos/sihos.script

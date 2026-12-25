@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SihOS Welcome
+Exec=sihos-welcome
+Icon=sihos
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=XFCE;

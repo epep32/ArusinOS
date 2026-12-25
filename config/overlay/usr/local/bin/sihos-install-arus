@@ -1,0 +1,10 @@
+#!/bin/sh
+# Dipakai kalau Arus .deb gagal dibangun di CI dan ISO jadi tanpa Arus.
+# Jujur aja: belum ada binary Arus Linux resmi yang dirilis terpisah.
+# Jalur resminya: .deb dibangun workflow SihOS dari repo arus-browser
+# + patches/arus-linux.patch, lalu dimasukkan ke ISO berikutnya.
+echo "Arus Browser belum terpasang di ISO ini."
+echo "Build Arus Linux di CI gagal atau belum jalan."
+echo "Sementara pakai NetSurf (browser ringan) dari menu."
+echo "Detail: https://github.com/epep32/sihos"
+command -v netsurf-gtk >/dev/null && exec netsurf-gtk "$@"

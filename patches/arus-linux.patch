@@ -1,0 +1,30 @@
+Patch kecil buat build Arus di Linux, diterapkan workflow SihOS ke
+clone epep32/arus-browser sebelum build .deb. Bukan perubahan perilaku
+di Windows: api extension Chrome (browser_extensions_enabled +
+extensions_path) memang cuma ada di WebView2/Windows, di Linux
+(WebKit2GTK) extension Chrome tidak tersedia dan tombolnya jujur mati.
+
+--- a/src-tauri/src/lib.rs
++++ b/src-tauri/src/lib.rs
+@@
+-    } else if let Some(dir) = extensions_dir(app) {
++    } else if cfg!(target_os = "windows") {
++        if let Some(dir) = extensions_dir(app) {
+         // Extension Chrome unpacked dari folder extensions di app data.
+         // Semua webview non-privat harus konsisten, environment
+         // WebView2-nya sama. Di tab privat extension sengaja mati,
+         // kayak mode incognito Chrome pada umumnya.
++        #[cfg(target_os = "windows")]
+         builder = builder
+             .browser_extensions_enabled(true)
+             .extensions_path(dir);
++        }
+     }
+@@
+-            if let Some(dir) = extensions_dir(app.handle()) {
++            #[cfg(target_os = "windows")]
++            if let Some(dir) = extensions_dir(app.handle()) {
+                 ui_builder = ui_builder
+                     .browser_extensions_enabled(true)
+                     .extensions_path(dir);
+             }

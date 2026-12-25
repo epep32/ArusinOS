@@ -1,0 +1,16 @@
+/* SihOS gtk - teal sungai arus (#35c4b5 gelap / #0f766e terang), flat */
+@define-color sihos_teal #0f766e;
+@define-color sihos_teal_bright #35c4b5;
+@define-color sihos_bg #161a1e;
+@define-color sihos_fg #e8ecef;
+
+window, dialog { background-color: @sihos_bg; color: @sihos_fg; }
+headerbar { background-color: #20242a; color: @sihos_fg; border-bottom: 2px solid @sihos_teal; }
+button { background-color: #2b2f33; color: @sihos_fg; border: 1px solid #3a4046; border-radius: 6px; }
+button:hover { border-color: @sihos_teal_bright; }
+button.suggested-action { background-color: @sihos_teal; color: #ffffff; }
+entry { background-color: #20242a; color: @sihos_fg; border: 1px solid #3a4046; border-radius: 6px; }
+entry:focus { border-color: @sihos_teal_bright; }
+selection, *:selected { background-color: @sihos_teal; color: #ffffff; }
+progressbar progress { background-color: @sihos_teal_bright; }
+scrollbar slider { background-color: @sihos_teal; border-radius: 6px; }

@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Jalan DI DALAM chroot. Jangan dijalankan di host.
+set -euo pipefail
+SUITE="${1:-noble}"
+export DEBIAN_FRONTEND=noninteractive
+
+cat > /etc/apt/sources.list <<EOF
+deb http://archive.ubuntu.com/ubuntu $SUITE main universe multiverse
+deb http://archive.ubuntu.com/ubuntu $SUITE-updates main universe multiverse
+deb http://archive.ubuntu.com/ubuntu $SUITE-security main universe multiverse
+EOF
+
+# hemat ruang: jangan simpan dokumentasi/man/locale non-id/en
+cat > /etc/dpkg/dpkg.cfg.d/01-sihos-nodoc <<'EOF'
+path-exclude=/usr/share/doc/*
+path-include=/usr/share/doc/*/copyright
+path-exclude=/usr/share/man/*
+path-exclude=/usr/share/info/*
+path-exclude=/usr/share/locale/*
+path-include=/usr/share/locale/id/*
+path-include=/usr/share/locale/en/*
+EOF
+
+apt-get update
+# shellcheck disable=SC2046
+apt-get install -y --no-install-recommends \
+  $(grep -v '^#' /tmp/packages.txt | grep -v '^$')
+
+# SihOS Welcome dari .deb CI kalau ada
+if [ -f /tmp/sihos-welcome.deb ]; then
+  apt-get install -y --no-install-recommends /tmp/sihos-welcome.deb || \
+    echo "PERINGATAN: install SihOS Welcome gagal, lanjut tanpanya"
+  rm -f /tmp/sihos-welcome.deb
+fi
+
+# Arus dari .deb CI kalau ada
+if [ -f /tmp/arus.deb ]; then
+  apt-get install -y --no-install-recommends /tmp/arus.deb || \
+    echo "PERINGATAN: install Arus .deb gagal, lanjut tanpa Arus"
+  rm -f /tmp/arus.deb
+fi
+
+# locale + zona waktu default indonesia
+locale-gen id_ID.UTF-8 en_US.UTF-8 || true
+update-locale LANG=id_ID.UTF-8 || true
+ln -sf /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
+
+# layanan: networkmanager + lightdm nyala, yang berat-berat mati
+systemctl enable NetworkManager lightdm 2>/dev/null || true
+systemctl disable apt-daily.timer apt-daily-upgrade.timer \
+  man-db.timer 2>/dev/null || true
+
+# plymouth tema sihos
+plymouth-set-default-theme sihos 2>/dev/null || \
+  plymouth-set-default-theme spinner 2>/dev/null || true
+
+# initramfs harus tahu casper + plymouth
+update-initramfs -u -k all
+
+# bersih-bersih biar squashfs kecil
+apt-get clean
+rm -rf /var/lib/apt/lists/* /tmp/packages.txt /tmp/chroot-setup.sh

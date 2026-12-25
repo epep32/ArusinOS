@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SihOS Welcome
+Comment=Sambutan dan info sistem SihOS
+Exec=sihos-welcome
+Icon=sihos
+Categories=System;
+Terminal=false

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install SihOS.
+Comment=Pasang SihOS ke hard disk
+Exec=pkexec calamares
+Icon=sihos
+Categories=System;
+Terminal=false

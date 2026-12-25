@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SihOS Welcome</title>
+<style>
+  :root{--bg:#161a1e;--panel:#20242a;--fg:#e8ecef;--muted:#9aa3ab;
+        --teal:#0f766e;--teal-bright:#35c4b5;--border:#3a4046}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font-family:"DejaVu Sans",sans-serif;padding:36px 40px}
+  .logo{font-size:44px;font-weight:bold;margin:0}
+  .logo .dot{color:var(--teal-bright)}
+  .flow{display:block;margin:6px 0 18px}
+  p.sub{color:var(--muted);margin:0 0 26px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  button{background:var(--panel);color:var(--fg);border:1px solid var(--border);
+         border-radius:10px;padding:18px;text-align:left;cursor:pointer;font-size:15px}
+  button:hover{border-color:var(--teal-bright)}
+  button b{display:block;font-size:17px;margin-bottom:4px}
+  button span{color:var(--muted);font-size:13px;line-height:1.45}
+  button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  button.primary span{color:#d7f0ec}
+  .info{margin-top:26px;background:var(--panel);border:1px solid var(--border);
+        border-radius:10px;padding:16px 18px;font-size:14px;line-height:1.7}
+  .info b{color:var(--teal-bright)}
+  #msg{margin-top:14px;color:var(--teal-bright);min-height:20px;font-size:14px}
+</style>
+</head>
+<body>
+  <h1 class="logo">SihOS<span class="dot">.</span></h1>
+  <svg class="flow" width="220" height="18" viewBox="0 0 220 18">
+    <path d="M2 9 Q 32 1, 57 9 T 112 9 T 167 9 T 218 9" fill="none"
+          stroke="#35c4b5" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <p class="sub">selamat datang. ini sesi live, kamu bisa coba-coba dulu
+  tanpa mengubah hard disk. kalau sudah cocok, install dari tombol di bawah.</p>
+
+  <div class="grid">
+    <button class="primary" onclick="act('launch_installer')">
+      <b>Install SihOS</b><span>pasang ke hard disk lewat calamares</span></button>
+    <button onclick="act('open_arus')">
+      <b>Buka Arus Browser</b><span>browser bawaan, shell rust</span></button>
+    <button onclick="act('open_settings')">
+      <b>Pengaturan</b><span>tema, display, dan kawan-kawan xfce</span></button>
+    <button onclick="act('open_network')">
+      <b>Jaringan / WiFi</b><span>sambungkan ke wifi kamu</span></button>
+  </div>
+
+  <div class="info" id="info">memuat info sistem...</div>
+  <div id="msg"></div>
+
+<script>
+  const invoke = window.__TAURI__.core.invoke;
+  async function act(cmd){
+    const msg = document.getElementById('msg');
+    try { msg.textContent = await invoke(cmd); }
+    catch(e){ msg.textContent = String(e); }
+  }
+  invoke('system_info').then(i=>{
+    document.getElementById('info').innerHTML =
+      '<b>sistem</b> ' + i.os + '<br>' +
+      '<b>kernel</b> ' + i.kernel + '<br>' +
+      '<b>cpu</b> ' + i.cpu + '<br>' +
+      '<b>ram</b> ' + i.ram_total_mb + ' mb total, ' + i.ram_available_mb + ' mb tersedia<br>' +
+      '<b>desktop</b> xfce &middot; <b>fondasi</b> ubuntu &middot; <b>aplikasi ini</b> rust (tauri)';
+  }).catch(e=>{
+    document.getElementById('info').textContent = 'info sistem gagal dibaca: ' + e;
+  });
+</script>
+</body>
+</html>
