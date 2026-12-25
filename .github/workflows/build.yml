@@ -1,8 +1,5 @@
-# SihOS - build ISO di GitHub Actions.
-# Job arus + welcome bikin .deb (Rust/Tauri), job iso merakit ISO-nya.
-# Kalau job arus gagal, ISO tetap dibangun tanpa Arus (launcher jujur
-# di dalam ISO menjelaskan statusnya), rilis tetap terbit.
-name: build sihos
+# ArusOS - build ISO di GitHub Actions.
+name: build arusos
 
 on:
   push:
@@ -10,7 +7,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: sihos-build
+  group: arusos-build
   cancel-in-progress: false
 
 permissions:
@@ -59,8 +56,8 @@ jobs:
           path: arus/src-tauri/target/release/bundle/deb/*.deb
           if-no-files-found: error
 
-  sihos-welcome:
-    name: SihOS Welcome .deb (rust)
+  arusos-welcome:
+    name: ArusOS Welcome .deb (rust)
     runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
@@ -76,23 +73,23 @@ jobs:
           node-version: 20
       - name: ikon prosedural
         run: |
-          mkdir -p apps/sihos-welcome/src-tauri/icons
-          python3 scripts/make-icon.py apps/sihos-welcome/src-tauri/icons/icon.png
+          mkdir -p apps/arusos-welcome/src-tauri/icons
+          python3 scripts/make-icon.py apps/arusos-welcome/src-tauri/icons/icon.png
       - name: build deb welcome
-        working-directory: apps/sihos-welcome
+        working-directory: apps/arusos-welcome
         run: |
           npm install --no-save @tauri-apps/cli@^2
           npx tauri build --bundles deb
       - uses: actions/upload-artifact@v4
         with:
-          name: sihos-welcome-deb
-          path: apps/sihos-welcome/src-tauri/target/release/bundle/deb/*.deb
+          name: arusos-welcome-deb
+          path: apps/arusos-welcome/src-tauri/target/release/bundle/deb/*.deb
           if-no-files-found: error
 
   iso:
-    name: rakit ISO SihOS
+    name: rakit ISO ArusOS
     runs-on: ubuntu-24.04
-    needs: [arus-linux, sihos-welcome]
+    needs: [arus-linux, arusos-welcome]
     if: always()
     steps:
       - uses: actions/checkout@v4
@@ -106,7 +103,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: sihos-welcome-deb
+          name: arusos-welcome-deb
           path: debs/welcome
       - name: alat rakit iso
         run: |
@@ -119,7 +116,7 @@ jobs:
           export WELCOME_DEB="$(ls debs/welcome/*.deb 2>/dev/null | head -1 || true)"
           echo "ARUS_DEB=$ARUS_DEB"
           echo "WELCOME_DEB=$WELCOME_DEB"
-          sudo -E ./build/build-iso.sh
+          sudo -E bash ./build/build-iso.sh
           ls -lh work/*.iso*
       - name: cek ukuran iso
         run: |
@@ -132,11 +129,11 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v0.1.0-${{ github.run_number }}
-          name: SihOS 0.1.0 (build ${{ github.run_number }})
+          name: ArusOS 0.1.0 (build ${{ github.run_number }})
           prerelease: false
           make_latest: true
           body: |
-            SihOS 0.1.0, distro turunan Ubuntu, desktop XFCE, ram minimum 2 GB.
+            ArusOS 0.1.0, distro turunan Ubuntu, desktop XFCE, ram minimum 2 GB.
             ISO hybrid UEFI + BIOS, installer Calamares.
             Cek sha256 sebelum bakar ke USB.
           files: |
