@@ -3,6 +3,6 @@ Type=Application
 Name=Arus Browser
 Comment=Browser ringan bershell Rust
 Exec=arus
-Icon=sihos
+Icon=arusos
 Categories=Network;WebBrowser;
 Terminal=false

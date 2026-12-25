@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wallpaper SihOS prosedural: flat gelap + garis aliran teal.
+"""Wallpaper ArusOS prosedural: flat gelap + garis aliran teal.
 PNG ditulis pakai stdlib saja (zlib+struct), tanpa PIL."""
 import math, struct, sys, zlib
 

@@ -1,4 +1,4 @@
-# SihOS tanpa snap. snapd berat dan daemon-nya makan ram idle.
+# ArusOS tanpa snap. snapd berat dan daemon-nya makan ram idle.
 Package: snapd
 Pin: release a=*
 Pin-Priority: -1

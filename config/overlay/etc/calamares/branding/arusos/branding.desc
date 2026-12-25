@@ -1,0 +1,27 @@
+---
+componentName: arusos
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: fullscreen
+windowSize: 800px,520px
+strings:
+  productName: ArusOS.
+  shortProductName: ArusOS
+  version: 0.1.0
+  shortVersion: 0.1.0
+  versionedName: ArusOS 0.1.0
+  shortVersionedName: ArusOS 0.1.0
+  bootloaderEntryName: ArusOS
+  productUrl: https://github.com/epep32/SihOS
+  supportUrl: https://github.com/epep32/SihOS/issues
+  knownIssuesUrl: https://github.com/epep32/SihOS/issues
+  releaseNotesUrl: https://github.com/epep32/SihOS/releases
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  productWelcome: "welcome.png"
+slideshow: []
+style:
+  sidebarBackground: "#161a1e"
+  sidebarText: "#e8ecef"
+  sidebarTextSelect: "#35c4b5"

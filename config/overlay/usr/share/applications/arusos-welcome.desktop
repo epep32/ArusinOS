@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ArusOS Welcome
+Comment=Sambutan dan info sistem ArusOS
+Exec=arusos-welcome
+Icon=arusos
+Categories=System;
+Terminal=false

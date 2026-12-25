@@ -1,0 +1,16 @@
+/* ArusOS gtk - teal sungai arus (#35c4b5 gelap / #0f766e terang), flat */
+@define-color arusos_teal #0f766e;
+@define-color arusos_teal_bright #35c4b5;
+@define-color arusos_bg #161a1e;
+@define-color arusos_fg #e8ecef;
+
+window, dialog { background-color: @arusos_bg; color: @arusos_fg; }
+headerbar { background-color: #20242a; color: @arusos_fg; border-bottom: 2px solid @arusos_teal; }
+button { background-color: #2b2f33; color: @arusos_fg; border: 1px solid #3a4046; border-radius: 6px; }
+button:hover { border-color: @arusos_teal_bright; }
+button.suggested-action { background-color: @arusos_teal; color: #ffffff; }
+entry { background-color: #20242a; color: @arusos_fg; border: 1px solid #3a4046; border-radius: 6px; }
+entry:focus { border-color: @arusos_teal_bright; }
+selection, *:selected { background-color: @arusos_teal; color: #ffffff; }
+progressbar progress { background-color: @arusos_teal_bright; }
+scrollbar slider { background-color: @arusos_teal; border-radius: 6px; }

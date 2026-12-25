@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ArusOS Welcome",
+  "version": "0.1.0",
+  "identifier": "id.epep32.arusos.welcome",
+  "build": { "frontendDist": "../src" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      { "title": "ArusOS Welcome", "width": 760, "height": 620,
+        "minWidth": 560, "minHeight": 480, "center": true }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb"],
+    "icon": ["icons/icon.png"],
+    "publisher": "epep32",
+    "category": "Utility",
+    "shortDescription": "Aplikasi sambutan ArusOS",
+    "longDescription": "ArusOS Welcome: sambutan, info sistem, tombol install, buka Arus Browser, dan pengaturan dasar. Ditulis dengan Rust + Tauri.",
+    "linux": { "deb": { "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0t64"] } }
+  }
+}

@@ -1,4 +1,4 @@
-Patch kecil buat build Arus di Linux, diterapkan workflow SihOS ke
+Patch kecil buat build Arus di Linux, diterapkan workflow ArusOS ke
 clone epep32/arus-browser sebelum build .deb. Bukan perubahan perilaku
 di Windows: api extension Chrome (browser_extensions_enabled +
 extensions_path) memang cuma ada di WebView2/Windows, di Linux

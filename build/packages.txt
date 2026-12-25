@@ -1,4 +1,4 @@
-# SihOS - daftar paket. target ram minimum 2 gb, tetap ramping.
+# ArusOS - daftar paket. target ram minimum 2 gb, tetap ramping.
 # kernel + live boot
 linux-image-generic
 casper

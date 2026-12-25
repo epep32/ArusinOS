@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=ArusOS
+Description=ArusOS boot splash - teal sungai, flat
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/arusos
+ScriptFile=/usr/share/plymouth/themes/arusos/arusos.script

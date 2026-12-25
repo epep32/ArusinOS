@@ -11,7 +11,7 @@ deb http://archive.ubuntu.com/ubuntu $SUITE-security main universe multiverse
 EOF
 
 # hemat ruang: jangan simpan dokumentasi/man/locale non-id/en
-cat > /etc/dpkg/dpkg.cfg.d/01-sihos-nodoc <<'EOF'
+cat > /etc/dpkg/dpkg.cfg.d/01-arusos-nodoc <<'EOF'
 path-exclude=/usr/share/doc/*
 path-include=/usr/share/doc/*/copyright
 path-exclude=/usr/share/man/*
@@ -27,11 +27,11 @@ apt-get update
 apt-get install -y --no-install-recommends \
   $(grep -v '^#' /tmp/packages.txt | grep -v '^$')
 
-# SihOS Welcome dari .deb CI kalau ada
-if [ -f /tmp/sihos-welcome.deb ]; then
-  apt-get install -y --no-install-recommends /tmp/sihos-welcome.deb || \
-    echo "PERINGATAN: install SihOS Welcome gagal, lanjut tanpanya"
-  rm -f /tmp/sihos-welcome.deb
+# ArusOS Welcome dari .deb CI kalau ada
+if [ -f /tmp/arusos-welcome.deb ]; then
+  apt-get install -y --no-install-recommends /tmp/arusos-welcome.deb || \
+    echo "PERINGATAN: install ArusOS Welcome gagal, lanjut tanpanya"
+  rm -f /tmp/arusos-welcome.deb
 fi
 
 # Arus dari .deb CI kalau ada
@@ -59,8 +59,8 @@ systemctl enable NetworkManager lightdm 2>/dev/null || true
 systemctl disable apt-daily.timer apt-daily-upgrade.timer \
   man-db.timer 2>/dev/null || true
 
-# plymouth tema sihos
-plymouth-set-default-theme sihos 2>/dev/null || \
+# plymouth tema arusos
+plymouth-set-default-theme arusos 2>/dev/null || \
   plymouth-set-default-theme spinner 2>/dev/null || true
 
 # initramfs harus tahu casper + plymouth

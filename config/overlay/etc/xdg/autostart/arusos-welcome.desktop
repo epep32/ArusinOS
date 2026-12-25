@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ArusOS Welcome
+Exec=arusos-welcome
+Icon=arusos
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=XFCE;

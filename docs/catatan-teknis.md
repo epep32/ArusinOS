@@ -1,4 +1,4 @@
-# catatan teknis SihOS
+# catatan teknis ArusOS
 
 ## kenapa debootstrap + casper, bukan live-build
 
@@ -23,7 +23,7 @@ targetnya 512 mb, ditinggalkan karena 2 gb cukup buat desktop beneran.
 ## rust di mana
 
 fondasi ubuntu: kernel, systemd, apt. rust di aplikasi bawaan:
-SihOS Welcome dan Arus Browser, dua-duanya tauri di atas webkit2gtk.
+ArusOS Welcome dan Arus Browser, dua-duanya tauri di atas webkit2gtk.
 bukan kernel rust, tidak diklaim begitu.
 
 ## yang belum terbukti
