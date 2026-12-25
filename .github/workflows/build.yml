@@ -1,5 +1,4 @@
-# ArusOS - build ISO di GitHub Actions.
-name: build arusos
+name: build arusinos
 
 on:
   push:
@@ -7,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: arusos-build
+  group: arusinos-build
   cancel-in-progress: false
 
 permissions:
@@ -56,8 +55,8 @@ jobs:
           path: arus/src-tauri/target/release/bundle/deb/*.deb
           if-no-files-found: error
 
-  arusos-welcome:
-    name: ArusOS Welcome .deb (rust)
+  arusinos-welcome:
+    name: ArusinOS Welcome .deb (rust)
     runs-on: ubuntu-24.04
     continue-on-error: true
     steps:
@@ -73,23 +72,23 @@ jobs:
           node-version: 20
       - name: ikon prosedural
         run: |
-          mkdir -p apps/arusos-welcome/src-tauri/icons
-          python3 scripts/make-icon.py apps/arusos-welcome/src-tauri/icons/icon.png
+          mkdir -p apps/arusinos-welcome/src-tauri/icons
+          python3 scripts/make-icon.py apps/arusinos-welcome/src-tauri/icons/icon.png
       - name: build deb welcome
-        working-directory: apps/arusos-welcome
+        working-directory: apps/arusinos-welcome
         run: |
           npm install --no-save @tauri-apps/cli@^2
           npx tauri build --bundles deb
       - uses: actions/upload-artifact@v4
         with:
-          name: arusos-welcome-deb
-          path: apps/arusos-welcome/src-tauri/target/release/bundle/deb/*.deb
+          name: arusinos-welcome-deb
+          path: apps/arusinos-welcome/src-tauri/target/release/bundle/deb/*.deb
           if-no-files-found: error
 
   iso:
-    name: rakit ISO ArusOS
+    name: rakit ISO ArusinOS
     runs-on: ubuntu-24.04
-    needs: [arus-linux, arusos-welcome]
+    needs: [arus-linux, arusinos-welcome]
     if: always()
     steps:
       - uses: actions/checkout@v4
@@ -103,7 +102,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: arusos-welcome-deb
+          name: arusinos-welcome-deb
           path: debs/welcome
       - name: alat rakit iso
         run: |
@@ -129,11 +128,11 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v0.1.0-${{ github.run_number }}
-          name: ArusOS 0.1.0 (build ${{ github.run_number }})
+          name: ArusinOS 0.1.0 (build ${{ github.run_number }})
           prerelease: false
           make_latest: true
           body: |
-            ArusOS 0.1.0, distro turunan Ubuntu, desktop XFCE, ram minimum 2 GB.
+            ArusinOS 0.1.0, distro turunan Ubuntu, desktop XFCE, ram minimum 2 GB.
             ISO hybrid UEFI + BIOS, installer Calamares.
             Cek sha256 sebelum bakar ke USB.
           files: |
