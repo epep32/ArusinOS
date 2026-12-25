@@ -48,9 +48,10 @@ pasang() {
     -o Acquire::Retries=5 -o Acquire::http::Timeout=60 $PKGS \
     > /tmp/apt-install.log 2>&1
 }
-if ! pasang && ! pasang --fix-missing; then
-  grep -B3 -E '^E:|^dpkg: error|sub-process.*returned' /tmp/apt-install.log \
-    | tail -40 | while IFS= read -r baris; do echo "::error::apt: $baris"; done
+if ! pasang && ! pasang --fix-missing && \
+   ! { dpkg --configure -a >>/tmp/apt-install.log 2>&1; pasang --fix-missing; }; then
+  grep -m1 -B15 -A5 -E '^dpkg: error' /tmp/apt-install.log \
+    | while IFS= read -r baris; do echo "::error::apt: $baris"; done
   tail -30 /tmp/apt-install.log
   exit 100
 fi
