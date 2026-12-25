@@ -31,6 +31,7 @@ def main(out):
     png += chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 2, 0, 0, 0))
     png += chunk(b"IDAT", zlib.compress(raw, 6))
     png += chunk(b"IEND", b"")
+    import os; os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     open(out, "wb").write(png)
     print(f"wallpaper: {out} ({len(png)} byte)")
 
