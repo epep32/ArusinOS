@@ -77,8 +77,10 @@ mount --bind /dev "$CHROOT/dev"
 mount --bind /dev/pts "$CHROOT/dev/pts"
 mount -t proc proc "$CHROOT/proc"
 mount -t sysfs sysfs "$CHROOT/sys"
+mkdir -p "$CHROOT/run"
+mount -t tmpfs tmpfs "$CHROOT/run"
 cleanup_mounts() {
-  umount -lf "$CHROOT/dev/pts" "$CHROOT/dev" "$CHROOT/proc" "$CHROOT/sys" 2>/dev/null || true
+  umount -lf "$CHROOT/run" "$CHROOT/dev/pts" "$CHROOT/dev" "$CHROOT/proc" "$CHROOT/sys" 2>/dev/null || true
 }
 trap cleanup_mounts EXIT
 

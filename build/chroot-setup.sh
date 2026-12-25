@@ -21,15 +21,9 @@ path-exclude=/usr/share/doc/*
 path-include=/usr/share/doc/*/copyright
 path-exclude=/usr/share/man/*
 path-exclude=/usr/share/info/*
-path-exclude=/usr/share/locale/*
-path-include=/usr/share/locale/id/*
-path-include=/usr/share/locale/en/*
-path-include=/usr/share/locale/ms/*
 EOF
 
-apt-get update
-# Satu paket salah nama tidak boleh membunuh seluruh ISO: cek dulu,
-# yang tidak ada di noble dilewati dengan peringatan jelas di log.
+apt-get update -o Acquire::Retries=5
 PKGS=""
 for p in $(grep -v '^#' /tmp/packages.txt | grep -v '^$'); do
   if apt-cache show "$p" >/dev/null 2>&1; then
@@ -38,20 +32,47 @@ for p in $(grep -v '^#' /tmp/packages.txt | grep -v '^$'); do
     echo "::warning::paket $p tidak ada di $SUITE, dilewati"
   fi
 done
-echo "paket dipasang:$PKGS"
-# unduhan 1 GB lebih: retry fetch, sekali lagi dengan --fix-missing.
-# kalau tetap gagal, baris E: apt dikeluarkan sebagai annotation error
-# biar penyebabnya terbaca dari halaman Actions, bukan nebak.
+# dbus/systemd butuh machine-id + /run yang hidup di chroot
+mkdir -p /run/dbus /var/lib/dbus
+[ -s /etc/machine-id ] || dbus-uuidgen > /etc/machine-id 2>/dev/null || \
+  head -c16 /dev/urandom | od -An -tx1 | tr -d ' \n' > /etc/machine-id
+cp /etc/machine-id /var/lib/dbus/machine-id 2>/dev/null || true
+
+# Pasang bertahap: fondasi dulu (systemd/dbus/glib), configure sampai
+# bersih, baru sisanya. Satu postinst gagal tidak membunuh semuanya:
+# dpkg --configure -a + apt --fix-broken diulang sampai bersih.
+: > /tmp/apt-install.log
+konfigurasi_bersih() {
+  for i in 1 2 3 4 5; do
+    dpkg --configure -a >>/tmp/apt-install.log 2>&1 && return 0
+    apt-get install -y -f --no-install-recommends \
+      >>/tmp/apt-install.log 2>&1 || true
+  done
+  dpkg --configure -a >>/tmp/apt-install.log 2>&1
+}
 pasang() {
   # shellcheck disable=SC2086
-  apt-get install -y --no-install-recommends "$@" \
-    -o Acquire::Retries=5 -o Acquire::http::Timeout=60 $PKGS \
-    > /tmp/apt-install.log 2>&1
+  apt-get install -y --no-install-recommends \
+    -o Acquire::Retries=5 -o Acquire::http::Timeout=60 "$@" \
+    >>/tmp/apt-install.log 2>&1
 }
-if ! pasang && ! pasang --fix-missing && \
-   ! { dpkg --configure -a >>/tmp/apt-install.log 2>&1; pasang --fix-missing; }; then
+if ! pasang systemd systemd-sysv dbus udev libglib2.0-0t64 \
+     ca-certificates locales; then
+  konfigurasi_bersih || true
+fi
+konfigurasi_bersih || true
+# shellcheck disable=SC2086
+if ! pasang $PKGS; then
+  konfigurasi_bersih || true
+  # shellcheck disable=SC2086
+  pasang --fix-missing $PKGS || true
+  konfigurasi_bersih || true
+fi
+if ! konfigurasi_bersih; then
   grep -m1 -B15 -A5 -E '^dpkg: error' /tmp/apt-install.log \
     | while IFS= read -r baris; do echo "::error::apt: $baris"; done
+  dpkg -l | grep -E '^[^i][^i] ' | head -20 \
+    | while IFS= read -r baris; do echo "::error::belum terkonfigurasi: $baris"; done
   tail -30 /tmp/apt-install.log
   exit 100
 fi
