@@ -1,0 +1,144 @@
+# SihOS - build ISO di GitHub Actions.
+# Job arus + welcome bikin .deb (Rust/Tauri), job iso merakit ISO-nya.
+# Kalau job arus gagal, ISO tetap dibangun tanpa Arus (launcher jujur
+# di dalam ISO menjelaskan statusnya), rilis tetap terbit.
+name: build sihos
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: sihos-build
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  arus-linux:
+    name: Arus Browser .deb (linux)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: clone arus-browser
+        run: git clone --depth 1 https://github.com/epep32/arus-browser.git arus
+      - name: patch guard api extension windows-only
+        run: python3 scripts/patch-arus-linux.py arus/src-tauri/src/lib.rs
+      - name: dependensi tauri linux
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev \
+            libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ikon + target deb
+        run: |
+          python3 scripts/make-icon.py arus/src-tauri/icons/icon.png
+          python3 - <<'PY'
+          import json
+          p = "arus/src-tauri/tauri.conf.json"
+          c = json.load(open(p))
+          c["bundle"]["targets"] = ["deb"]
+          c["bundle"]["icon"] = ["icons/icon.png"]
+          c["bundle"]["linux"] = {"deb": {"depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0t64"]}}
+          json.dump(c, open(p, "w"), indent=2)
+          PY
+      - name: build deb arus
+        working-directory: arus
+        run: |
+          npm install --no-save @tauri-apps/cli@^2
+          npx tauri build --bundles deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arus-deb
+          path: arus/src-tauri/target/release/bundle/deb/*.deb
+          if-no-files-found: error
+
+  sihos-welcome:
+    name: SihOS Welcome .deb (rust)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: dependensi tauri linux
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev \
+            libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ikon prosedural
+        run: |
+          mkdir -p apps/sihos-welcome/src-tauri/icons
+          python3 scripts/make-icon.py apps/sihos-welcome/src-tauri/icons/icon.png
+      - name: build deb welcome
+        working-directory: apps/sihos-welcome
+        run: |
+          npm install --no-save @tauri-apps/cli@^2
+          npx tauri build --bundles deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sihos-welcome-deb
+          path: apps/sihos-welcome/src-tauri/target/release/bundle/deb/*.deb
+          if-no-files-found: error
+
+  iso:
+    name: rakit ISO SihOS
+    runs-on: ubuntu-24.04
+    needs: [arus-linux, sihos-welcome]
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - name: ambil deb arus (kalau ada)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: arus-deb
+          path: debs/arus
+      - name: ambil deb welcome (kalau ada)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: sihos-welcome-deb
+          path: debs/welcome
+      - name: alat rakit iso
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap squashfs-tools xorriso \
+            grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+      - name: build iso
+        run: |
+          export ARUS_DEB="$(ls debs/arus/*.deb 2>/dev/null | head -1 || true)"
+          export WELCOME_DEB="$(ls debs/welcome/*.deb 2>/dev/null | head -1 || true)"
+          echo "ARUS_DEB=$ARUS_DEB"
+          echo "WELCOME_DEB=$WELCOME_DEB"
+          sudo -E ./build/build-iso.sh
+          ls -lh work/*.iso*
+      - name: cek ukuran iso
+        run: |
+          ISO=$(ls work/*.iso | head -1)
+          SIZE=$(stat -c%s "$ISO")
+          echo "iso: $ISO, $SIZE byte"
+          if [ "$SIZE" -gt 2147483648 ]; then
+            echo "::warning::ISO di atas 2 GB, mungkin tidak muat asset rilis GitHub"
+          fi
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0-${{ github.run_number }}
+          name: SihOS 0.1.0 (build ${{ github.run_number }})
+          prerelease: false
+          make_latest: true
+          body: |
+            SihOS 0.1.0, distro turunan Ubuntu, desktop XFCE, ram minimum 2 GB.
+            ISO hybrid UEFI + BIOS, installer Calamares.
+            Cek sha256 sebelum bakar ke USB.
+          files: |
+            work/*.iso
+            work/*.iso.sha256
