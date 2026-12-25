@@ -19,6 +19,7 @@ path-exclude=/usr/share/info/*
 path-exclude=/usr/share/locale/*
 path-include=/usr/share/locale/id/*
 path-include=/usr/share/locale/en/*
+path-include=/usr/share/locale/ms/*
 EOF
 
 apt-get update
@@ -41,8 +42,16 @@ if [ -f /tmp/arus.deb ]; then
 fi
 
 # locale + zona waktu default indonesia
-locale-gen id_ID.UTF-8 en_US.UTF-8 || true
-update-locale LANG=id_ID.UTF-8 || true
+locale-gen id_ID.UTF-8 en_US.UTF-8 ms_MY.UTF-8 || true
+update-locale LANG=id_ID.UTF-8 LANGUAGE=id_ID:id:en_US:en || true
+# keyboard us + id, ganti layout alt+shift
+cat > /etc/default/keyboard <<'KB'
+XKBMODEL="pc105"
+XKBLAYOUT="us,id"
+XKBVARIANT=","
+XKBOPTIONS="grp:alt_shift_toggle"
+BACKSPACE="guess"
+KB
 ln -sf /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
 
 # layanan: networkmanager + lightdm nyala, yang berat-berat mati

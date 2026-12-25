@@ -41,10 +41,16 @@ gvfs
 gvfs-backends
 udisks2
 policykit-1
+# bahasa: indonesia default, inggris + melayu tersedia, installer bisa ganti
+language-pack-id
+language-pack-gnome-id
+language-pack-ms
+language-pack-en
 # font
 fonts-dejavu-core
 fonts-dejavu-extra
 fonts-noto-core
+fonts-noto-color-emoji
 # audio
 alsa-utils
 pulseaudio

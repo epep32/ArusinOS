@@ -24,6 +24,18 @@ ai slop.
 - branding sendiri: os-release, hostname `sihos`, wallpaper prosedural,
   tema gtk/xfce, plymouth sederhana
 
+## bahasa
+
+kayak ubuntu, bahasa bisa dipilih. bawaan SihOS **bahasa indonesia**
+(`id_ID.UTF-8`), lengkap dengan language pack indonesia buat desktop
+dan aplikasi gtk. bahasa inggris (`en_US.UTF-8`) dan melayu
+(`ms_MY.UTF-8`) juga sudah terpasang dan tinggal dipilih di
+pengaturan atau saat install lewat calamares, yang default-nya
+asia/jakarta. keyboard layout us + id (sama persis tombolnya),
+ganti layout pakai alt+shift. font noto core + emoji biar aksara
+umum dan emoji kebaca. bahasa lain tinggal install language pack-nya
+dari repo ubuntu, persis kayak di ubuntu.
+
 ## soal ram, jujur-jujuran
 
 ram minimum SihOS: **2 gb**. itu angka realistis buat desktop xfce +
