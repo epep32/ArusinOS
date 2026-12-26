@@ -2,12 +2,12 @@
 
 distro linux turunan **ubuntu** yang diracik seringan mungkin, buat pc jadul
 yang masih pengen hidup. warna utamanya teal sungai, sama kayak
-[Arus Browser](https://github.com/epep32/arus-browser): aksen `#35c4b5`
+[Arusin Browser](https://github.com/epep32/arusin-browser): aksen `#35c4b5`
 di tema gelap, `#0f766e` di tema terang, logo teks **ArusinOS.** dengan titik
 aksen dan garis aliran tipis. flat, tanpa gradasi, tanpa emoji, tanpa
 ai slop.
 
-website + pintu update tiga proyek (ArusinOS, Arus, KursorAI, versi
+website + pintu update tiga proyek (ArusinOS, Arus, KursorinAI, versi
 rilis terbaru diambil live dari github):
 **https://epep32.github.io/ArusinOS/**
 
@@ -24,9 +24,9 @@ rilis terbaru diambil live dari github):
   network manager buat wifi
 - **ArusinOS Welcome**, aplikasi sambutan bawaan berbahasa rust (tauri):
   info sistem, tombol install, buka arus, pengaturan dasar
-- **Arus Browser bawaan** (lihat catatan jujur di bawah), plus netsurf
+- **Arusin Browser bawaan** (lihat catatan jujur di bawah), plus netsurf
   sebagai browser cadangan yang super ringan
-- **KursorAI bawaan** (agent desktop gemini, lihat seksi ekosistem),
+- **KursorinAI bawaan** (agent desktop gemini, lihat seksi ekosistem),
   dibundel lewat fallback non-fatal: kalau gagal didapat, iso tetap
   jadi tanpanya
 - installer grafis calamares, iso hybrid bisa boot uefi + bios lama
@@ -68,11 +68,11 @@ browser webkit dipakai harian, bukan angka marketing.
 
 fondasi ArusinOS tetap **ubuntu**: kernel linux, systemd, paket ubuntu.
 rust-nya ada di aplikasi bawaan: **ArusinOS Welcome** (tauri, shell rust
-+ webkit2gtk) dan **Arus Browser** (tauri juga). jadi ini bukan distro
++ webkit2gtk) dan **Arusin Browser** (tauri juga). jadi ini bukan distro
 berkernel rust dan nggak diklaim begitu. yang rust adalah aplikasi
 bawaannya, fondasinya ubuntu.
 
-## soal Arus Browser di linux
+## soal Arusin Browser di linux
 
 arus desktop itu tauri: di windows engine-nya webview2, di linux
 engine-nya webkit2gtk. kode arus sekarang punya dua panggilan api
@@ -89,8 +89,8 @@ baru terbukti setelah run ci pertama hijau, bukan sebelumnya.
 ## ekosistem: arusinos + arus + kursorai
 
 tiga proyek satu arus: [ArusinOS](https://github.com/epep32/ArusinOS)
-distronya, [Arus Browser](https://github.com/epep32/arus-browser)
-browser bawaannya, [KursorAI](https://github.com/epep32/Kursorai)
+distronya, [Arusin Browser](https://github.com/epep32/arusin-browser)
+browser bawaannya, [KursorinAI](https://github.com/epep32/KursorinAI)
 agent desktop-nya (gemini lihat layar, klik, ngetik, ada konfirmasi
 sebelum klik). website + pintu update ketiganya:
 https://epep32.github.io/ArusinOS/ (versi tiap proyek ditarik live
@@ -101,7 +101,7 @@ tautan lewat browser default sistem, yang di arusinos adalah arus;
 bookmark arus bisa diekspor/diimpor sebagai fondasi sinkron. jujur:
 sinkron akun otomatis belum ada, belum ada server-nya.
 
-## soal KursorAI di iso
+## soal KursorinAI di iso
 
 workflow ci tidak berubah (job arus + welcome bikin .deb, job iso
 merakit iso), jadi `build/build-iso.sh` yang mengusahakan .deb
@@ -109,7 +109,7 @@ kursorai sendiri, berurutan:
 
 1. `$KURSORAI_DEB` kalau diisi dan filenya valid;
 2. unduh aset `*.deb` dari rilis terbaru
-   [epep32/Kursorai](https://github.com/epep32/Kursorai/releases/latest)
+   [epep32/KursorinAI](https://github.com/epep32/KursorinAI/releases/latest)
    lewat api github (python3 stdlib, tanpa jq);
 3. build dari sumber di runner iso: clone kursorai, pasang dependensi
    tauri linux, rustup bila cargo belum ada, `tauri build --bundles deb`.

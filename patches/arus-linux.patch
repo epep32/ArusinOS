@@ -1,5 +1,5 @@
 Patch kecil buat build Arus di Linux, diterapkan workflow ArusinOS ke
-clone epep32/arus-browser sebelum build .deb. Bukan perubahan perilaku
+clone epep32/arusin-browser sebelum build .deb. Bukan perubahan perilaku
 di Windows: api extension Chrome (browser_extensions_enabled +
 extensions_path) memang cuma ada di WebView2/Windows, di Linux
 (WebKit2GTK) extension Chrome tidak tersedia dan tombolnya jujur mati.

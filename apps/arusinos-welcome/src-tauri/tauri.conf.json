@@ -19,7 +19,7 @@
     "publisher": "epep32",
     "category": "Utility",
     "shortDescription": "Aplikasi sambutan ArusinOS",
-    "longDescription": "ArusinOS Welcome: sambutan, info sistem, tombol install, buka Arus Browser, dan pengaturan dasar. Ditulis dengan Rust + Tauri.",
+    "longDescription": "ArusinOS Welcome: sambutan, info sistem, tombol install, buka Arusin Browser, dan pengaturan dasar. Ditulis dengan Rust + Tauri.",
     "linux": { "deb": { "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0t64"] } }
   }
 }

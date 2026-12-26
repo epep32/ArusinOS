@@ -95,15 +95,15 @@ if [ -f /tmp/arus.deb ]; then
   rm -f /tmp/arus.deb
 fi
 
-# KursorAI dari .deb hasil fallback build-iso.sh kalau ada (non-fatal,
+# KursorinAI dari .deb hasil fallback build-iso.sh kalau ada (non-fatal,
 # pola sama seperti Arus/Welcome)
 if [ -f /tmp/kursorai.deb ]; then
   apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold /tmp/kursorai.deb || \
-    echo "PERINGATAN: install KursorAI .deb gagal, lanjut tanpa KursorAI"
+    echo "PERINGATAN: install KursorinAI .deb gagal, lanjut tanpa KursorinAI"
   rm -f /tmp/kursorai.deb
 fi
 
-# launcher KursorAI dari overlay cuma dipertahankan kalau binary-nya
+# launcher KursorinAI dari overlay cuma dipertahankan kalau binary-nya
 # benar-benar terpasang dan .deb-nya tidak membawa entri desktop sendiri
 # (kalau bawa, entri overlay dibuang biar tidak dobel di menu).
 if command -v kursorai >/dev/null 2>&1; then
@@ -111,7 +111,7 @@ if command -v kursorai >/dev/null 2>&1; then
     [ "$f" = /usr/share/applications/kursorai.desktop ] && continue
     if grep -qi '^Exec=.*kursorai' "$f" 2>/dev/null; then
       rm -f /usr/share/applications/kursorai.desktop
-      echo "KursorAI: entri desktop bawaan .deb dipakai, entri overlay dibuang."
+      echo "KursorinAI: entri desktop bawaan .deb dipakai, entri overlay dibuang."
       break
     fi
   done

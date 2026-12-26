@@ -23,7 +23,7 @@ targetnya 512 mb, ditinggalkan karena 2 gb cukup buat desktop beneran.
 ## rust di mana
 
 fondasi ubuntu: kernel, systemd, apt. rust di aplikasi bawaan:
-ArusinOS Welcome dan Arus Browser, dua-duanya tauri di atas webkit2gtk.
+ArusinOS Welcome dan Arusin Browser, dua-duanya tauri di atas webkit2gtk.
 bukan kernel rust, tidak diklaim begitu.
 
 ## yang belum terbukti

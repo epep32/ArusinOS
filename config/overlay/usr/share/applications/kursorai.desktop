@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=KursorAI
+Name=KursorinAI
 Comment=Agent desktop: Gemini melihat layar lalu klik dan mengetik untukmu
 Exec=kursorai
 TryExec=kursorai
