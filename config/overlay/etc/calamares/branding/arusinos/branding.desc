@@ -20,7 +20,8 @@ images:
   productLogo: "logo.png"
   productIcon: "logo.png"
   productWelcome: "welcome.png"
-slideshow: []
+slideshowAPI: 2
+slideshow: "show.qml"
 style:
   sidebarBackground: "#161a1e"
   sidebarText: "#e8ecef"

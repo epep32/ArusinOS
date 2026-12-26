@@ -74,6 +74,24 @@ fn open_arus() -> Result<String, String> {
     }
 }
 
+fn open_ecosystem(bin: &str, nama: &str) -> Result<String, String> {
+    if Command::new("which").arg(bin).output().map(|o| o.status.success()).unwrap_or(false) {
+        spawn(bin, &[])
+    } else {
+        Ok(format!("{nama} belum terbundel di ISO ini, pasang dari rilis github-nya"))
+    }
+}
+
+#[tauri::command]
+fn open_drop() -> Result<String, String> {
+    open_ecosystem("arusin-drop", "Arusin Drop")
+}
+
+#[tauri::command]
+fn open_notes() -> Result<String, String> {
+    open_ecosystem("arusin-note", "Arusin Notes")
+}
+
 #[tauri::command]
 fn open_settings() -> Result<String, String> {
     spawn("xfce4-settings-manager", &[])
@@ -90,6 +108,8 @@ pub fn run() {
             system_info,
             launch_installer,
             open_arus,
+            open_drop,
+            open_notes,
             open_settings,
             open_network
         ])
