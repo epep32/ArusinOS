@@ -44,16 +44,18 @@ cp /etc/machine-id /var/lib/dbus/machine-id 2>/dev/null || true
 : > /tmp/apt-install.log
 konfigurasi_bersih() {
   for i in 1 2 3 4 5; do
-    dpkg --configure -a >>/tmp/apt-install.log 2>&1 && return 0
+    dpkg --force-confdef --force-confold --configure -a >>/tmp/apt-install.log 2>&1 && return 0
     apt-get install -y -f --no-install-recommends \
+      -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
       >>/tmp/apt-install.log 2>&1 || true
   done
-  dpkg --configure -a >>/tmp/apt-install.log 2>&1
+  dpkg --force-confdef --force-confold --configure -a >>/tmp/apt-install.log 2>&1
 }
 pasang() {
   # shellcheck disable=SC2086
   apt-get install -y --no-install-recommends \
-    -o Acquire::Retries=5 -o Acquire::http::Timeout=60 "$@" \
+    -o Acquire::Retries=5 -o Acquire::http::Timeout=60 \
+    -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold "$@" \
     >>/tmp/apt-install.log 2>&1
 }
 if ! pasang systemd systemd-sysv dbus udev libglib2.0-0t64 \
@@ -81,14 +83,14 @@ rm -f /usr/sbin/policy-rc.d
 
 # ArusinOS Welcome dari .deb CI kalau ada
 if [ -f /tmp/arusinos-welcome.deb ]; then
-  apt-get install -y --no-install-recommends /tmp/arusinos-welcome.deb || \
+  apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold /tmp/arusinos-welcome.deb || \
     echo "PERINGATAN: install ArusinOS Welcome gagal, lanjut tanpanya"
   rm -f /tmp/arusinos-welcome.deb
 fi
 
 # Arus dari .deb CI kalau ada
 if [ -f /tmp/arus.deb ]; then
-  apt-get install -y --no-install-recommends /tmp/arus.deb || \
+  apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold /tmp/arus.deb || \
     echo "PERINGATAN: install Arus .deb gagal, lanjut tanpa Arus"
   rm -f /tmp/arus.deb
 fi
