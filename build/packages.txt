@@ -44,6 +44,9 @@ gvfs
 gvfs-backends
 udisks2
 policykit-1
+# agen autentikasi polkit buat xfce: tanpa ini pkexec calamares
+# gagal diam-diam, klik install tidak memunculkan popup apa pun
+policykit-1-gnome
 # bahasa: indonesia default, inggris + melayu tersedia, installer bisa ganti
 language-pack-id
 language-pack-gnome-id

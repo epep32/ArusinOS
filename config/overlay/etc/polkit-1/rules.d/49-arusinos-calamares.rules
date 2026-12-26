@@ -1,0 +1,13 @@
+// ArusinOS live session: user live "arusinos" (dibuat casper, tanpa
+// password) boleh menjalankan installer Calamares lewat pkexec tanpa
+// autentikasi. Tanpa aturan ini pkexec meminta password admin yang
+// tidak ada di sesi live, dan klik Install terlihat tidak terjadi
+// apa-apa. Di sistem terpasang user "arusinos" umumnya tidak ada,
+// jadi aturan ini tidak berpengaruh di sana.
+polkit.addRule(function(action, subject) {
+    if (action.id == "com.github.calamares.calamares.pkexec.run" &&
+        subject.user == "arusinos" &&
+        subject.active && subject.local) {
+        return polkit.Result.YES;
+    }
+});
