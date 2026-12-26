@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arus. — ArusinOS, Arus Browser, KursorAI</title>
-<meta name="description" content="Tiga proyek open source epep32 (Alvino): ArusinOS distro turunan Ubuntu, Arus Browser Rust buat Windows dan Android, KursorAI desktop agent Windows.">
+<meta name="description" content="Tiga proyek open source epep32 (Alvino): ArusinOS distro turunan Ubuntu, Arus Browser Rust buat Windows dan Android, KursorAI desktop agent. Versi rilis terbaru diambil live dari GitHub, halaman ini pintu update-nya.">
 <style>
 :root{--bg:#161a1e;--panel:#20242a;--teal:#35c4b5;--teal2:#0f766e;--fg:#e8ecef;--mut:#9aa3ab;--line:#2b323a;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
@@ -60,6 +60,12 @@ nav .taut a:hover{color:var(--teal)}
 .btn.isi:hover{background:#4fd6c7}
 .btn.polos{border-color:var(--line);color:var(--mut)}
 .btn.polos:hover{color:var(--fg);border-color:var(--teal2)}
+.rilis-info{color:var(--mut);font-size:.85rem;margin:-8px 0 16px}
+.rilis-info b{color:var(--teal);font-weight:700}
+.eko{padding:44px 0 4px}
+.eko h2.judul{font-size:clamp(1.9rem,6vw,2.8rem);letter-spacing:-.03em;line-height:1.1}
+.eko h2.judul i{color:var(--teal);font-style:normal}
+.eko .pengantar{color:var(--mut);max-width:680px;margin-top:12px}
 .jujur{border-left:4px solid var(--teal2);padding:4px 0 4px 18px;color:var(--mut);max-width:720px;margin:34px 0}
 .jujur b{color:var(--fg)}
 /* pita jalan */
@@ -92,11 +98,12 @@ footer a{color:var(--teal);text-decoration:none}
       <a href="#arusinos">ArusinOS</a>
       <a href="#arus">Arus Browser</a>
       <a href="#kursorai">KursorAI</a>
+      <a href="#ekosistem">Ekosistem</a>
     </div>
   </nav>
   <div class="hero">
     <h1><span class="kata">tiga</span> <span class="kata">proyek,</span> <span class="kata">satu arus.</span></h1>
-    <p>Open source semua, lisensi MIT, dibikin bareng Muse dan dites di PC asli. Distro Linux, browser, sama desktop agent, warnanya sama, namanya nyambung.</p>
+    <p>Open source semua, lisensi MIT, dibikin bareng Muse dan dites di PC asli. Distro Linux, browser, sama desktop agent, warnanya sama, namanya nyambung. Halaman ini juga pintu update-nya: versi di tiap kartu diambil live dari rilis GitHub.</p>
     <div class="garis" aria-hidden="true"></div>
   </div>
 </header>
@@ -104,60 +111,86 @@ footer a{color:var(--teal);text-decoration:none}
 <main>
 <section class="proyek" aria-label="Daftar proyek">
 
-  <article class="kartu" id="arusinos">
+  <article class="kartu" id="arusinos" data-repo="epep32/ArusinOS">
     <div class="ikon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3v13"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg></div>
     <p class="jenis">distro linux</p>
     <h2>ArusinOS<i>.</i></h2>
-    <p>Turunan Ubuntu, desktop XFCE, taskbar ala Windows, bahasa Indonesia, Arus Browser bawaan. Buat PC kentang yang masih mau hidup.</p>
+    <p>Turunan Ubuntu, desktop XFCE, taskbar ala Windows, bahasa Indonesia, Arus Browser dan KursorAI bawaan. Buat PC kentang yang masih mau hidup.</p>
     <ul class="fakta">
-      <li><span>rilis</span><b>0.1.0 build 17</b></li>
-      <li><span>ukuran ISO</span><b>1,46 GB</b></li>
+      <li><span>rilis terbaru</span><b class="versi">v0.1.0-19 (build 19)</b></li>
+      <li><span>ukuran ISO</span><b>1,55 GB</b></li>
       <li><span>ram minimum</span><b>2 GB</b></li>
       <li><span>installer</span><b>Calamares</b></li>
     </ul>
+    <p class="rilis-info">versi statis, cek tombol unduh buat yang paling baru.</p>
     <div class="btns">
-      <a class="btn isi" href="https://github.com/epep32/ArusinOS/releases/latest">Unduh ISO</a>
+      <a class="btn isi unduh" href="https://github.com/epep32/ArusinOS/releases/latest">Unduh ISO</a>
       <a class="btn polos" href="https://github.com/epep32/ArusinOS">Kode sumber</a>
     </div>
   </article>
 
-  <article class="kartu" id="arus">
+  <article class="kartu" id="arus" data-repo="epep32/arus-browser">
     <div class="ikon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.5 3 14.5 0 18"/><path d="M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
     <p class="jenis">browser rust</p>
     <h2>Arus<i>.</i></h2>
     <p>Shell Rust (Tauri v2) buat Windows dan Android. Tab sidebar ala Arc, homepage ala Chrome, pengaturan ala Edge, tapi tetap enteng dan tetap Arus.</p>
     <ul class="fakta">
+      <li><span>rilis terbaru</span><b class="versi">v0.2.0-28</b></li>
       <li><span>platform</span><b>Windows + Android</b></li>
       <li><span>extension</span><b>Chrome Web Store</b></li>
       <li><span>tab privat</span><b>ember, nutup sendiri</b></li>
       <li><span>lisensi</span><b>MIT</b></li>
     </ul>
+    <p class="rilis-info">versi statis, cek tombol unduh buat yang paling baru.</p>
     <div class="btns">
-      <a class="btn isi" href="https://github.com/epep32/arus-browser/releases/latest">Unduh Arus</a>
+      <a class="btn isi unduh" href="https://github.com/epep32/arus-browser/releases/latest">Unduh Arus</a>
       <a class="btn polos" href="https://epep32.github.io/arus-browser/">Lisensi &amp; kredit</a>
     </div>
   </article>
 
-  <article class="kartu" id="kursorai">
+  <article class="kartu" id="kursorai" data-repo="epep32/Kursorai">
     <div class="ikon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6 3l13 9-7.5 1.5L8 21z"/></svg></div>
     <p class="jenis">desktop agent</p>
     <h2>KursorAI<i>.</i></h2>
-    <p>Agent Windows yang lihat layar, mikir pakai Gemini, terus klik dan ngetik sendiri. Ada konfirmasi sebelum klik, jadi nggak asal jalan.</p>
+    <p>Agent yang lihat layar, mikir pakai Gemini, terus klik dan ngetik sendiri. Ada konfirmasi sebelum klik, jadi nggak asal jalan. Versi Linux-nya sedang dibuat dan ikut dibundel ke ArusinOS.</p>
     <ul class="fakta">
-      <li><span>rilis</span><b>build 8</b></li>
+      <li><span>rilis terbaru</span><b class="versi">v0.1.0-8 (build 8)</b></li>
       <li><span>model</span><b>Gemini</b></li>
-      <li><span>platform</span><b>Windows</b></li>
+      <li><span>platform</span><b>Windows, Linux menyusul</b></li>
       <li><span>lisensi</span><b>MIT</b></li>
     </ul>
+    <p class="rilis-info">versi statis, cek tombol unduh buat yang paling baru.</p>
     <div class="btns">
-      <a class="btn isi" href="https://github.com/epep32/Kursorai/releases/latest">Unduh KursorAI</a>
+      <a class="btn isi unduh" href="https://github.com/epep32/Kursorai/releases/latest">Unduh KursorAI</a>
       <a class="btn polos" href="https://github.com/epep32/Kursorai">Kode sumber</a>
     </div>
   </article>
 
 </section>
 
-<p class="jujur"><b>status jujur:</b> ISO ArusinOS sudah jadi dan bisa diunduh, tapi boot dan installer-nya belum teruji di PC asli. Wi-Fi, audio, dan update sistem juga belum diklaim aman sebelum dites. Arus Browser sudah jalan di PC dan HP, termasuk PC warnet. KursorAI build 8 masih nunggu tes di PC asli.</p>
+<section class="eko" id="ekosistem" aria-label="Ekosistem Arus">
+  <h2 class="judul">satu ekosistem<i>.</i></h2>
+  <p class="pengantar">Ketiganya bukan proyek lepas: ArusinOS rumahnya, Arus browser bawaannya, KursorAI tangan yang bisa disuruh. Halaman ini pintu update-nya, versi di kartu atas ditarik live dari rilis GitHub masing-masing.</p>
+  <div class="proyek">
+    <article class="kartu">
+      <p class="jenis">dibundel di iso</p>
+      <h2>ArusinOS isinya Arus + KursorAI</h2>
+      <p>ISO ArusinOS membundel Arus Browser dan KursorAI, jadi sekali install langsung dapat distro, browser, dan agent-nya. Bundelnya jujur: kalau build salah satu aplikasi gagal di CI, ISO tetap jadi tanpa aplikasi itu dan peringatannya kelihatan di log build, bukan diam-diam hilang.</p>
+    </article>
+    <article class="kartu">
+      <p class="jenis">nyambung di desktop</p>
+      <h2>KursorAI buka situs di Arus</h2>
+      <p>KursorAI membuka tautan lewat browser default sistem. Di ArusinOS browser bawaannya Arus, jadi perintah kayak "buka youtube" dari KursorAI mendaratnya di Arus, bukan browser lain.</p>
+    </article>
+    <article class="kartu">
+      <p class="jenis">fondasi sinkron</p>
+      <h2>Bookmark bisa pindah, akun belum</h2>
+      <p>Bookmark Arus bisa diekspor dan diimpor, itu fondasi buat sinkron antar perangkat. Jujur aja: sinkron akun otomatis belum ada, belum ada server-nya. Yang ada sekarang file ekspor/impor yang kamu pindah sendiri.</p>
+    </article>
+  </div>
+</section>
+
+<p class="jujur"><b>status jujur:</b> ArusinOS build 17 sudah dites di laptop asli: boot pakai safe graphics (nomodeset) masuk desktop, Wi-Fi jalan, Arus jalan, tapi video YouTube gagal karena codec. Codec-nya sudah ditambah di build 19, tapi build 19 belum teruji. Installer Calamares, audio, dan splash plymouth juga belum teruji, update sistem belum diklaim aman. Arus Browser sudah jalan di PC dan HP, termasuk PC warnet. KursorAI build 8 (Windows) masih nunggu tes di PC asli, versi Linux sedang dibuat dan bundelnya ke ISO belum terbukti sampai CI jalan.</p>
 
 <div class="pita" aria-hidden="true"><div>ARUSINOS <b>·</b> ARUS BROWSER <b>·</b> KURSORAI <b>·</b> OPEN SOURCE <b>·</b> MIT <b>·</b> RUST <b>·</b> ARUSINOS <b>·</b> ARUS BROWSER <b>·</b> KURSORAI <b>·</b> OPEN SOURCE <b>·</b> MIT <b>·</b> RUST <b>·</b>&nbsp;</div></div>
 </main>
@@ -169,6 +202,33 @@ footer a{color:var(--teal);text-decoration:none}
 </div>
 
 <script>
+// pintu update: versi tiap kartu diambil live dari rilis terbaru GitHub.
+// kalau fetch gagal / kena rate-limit, teks statis di kartu tetap tampil.
+document.querySelectorAll("[data-repo]").forEach(async kartu=>{
+  const repo=kartu.dataset.repo;
+  const versi=kartu.querySelector(".versi");
+  const info=kartu.querySelector(".rilis-info");
+  const unduh=kartu.querySelector(".unduh");
+  try{
+    const ctl=new AbortController();
+    const timer=setTimeout(()=>ctl.abort(),8000);
+    const res=await fetch("https://api.github.com/repos/"+repo+"/releases/latest",{
+      headers:{Accept:"application/vnd.github+json"},signal:ctl.signal});
+    clearTimeout(timer);
+    if(!res.ok) throw new Error("http "+res.status);
+    const rilis=await res.json();
+    if(!rilis.tag_name || typeof rilis.html_url!=="string" ||
+       !rilis.html_url.startsWith("https://github.com/"+repo+"/")) return;
+    versi.textContent=rilis.tag_name;
+    unduh.href=rilis.html_url;
+    const tgl=rilis.published_at
+      ? new Date(rilis.published_at).toLocaleDateString("id-ID",
+          {day:"numeric",month:"long",year:"numeric"})
+      : "";
+    info.innerHTML="rilis terbaru"+(tgl?" <b>"+tgl+"</b>":"")+
+      ", diambil live dari GitHub.";
+  }catch(e){ /* biarin fallback statis */ }
+});
 const kartu=document.querySelectorAll(".kartu");
 if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
   const io=new IntersectionObserver(es=>{

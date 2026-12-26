@@ -95,6 +95,31 @@ if [ -f /tmp/arus.deb ]; then
   rm -f /tmp/arus.deb
 fi
 
+# KursorAI dari .deb hasil fallback build-iso.sh kalau ada (non-fatal,
+# pola sama seperti Arus/Welcome)
+if [ -f /tmp/kursorai.deb ]; then
+  apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold /tmp/kursorai.deb || \
+    echo "PERINGATAN: install KursorAI .deb gagal, lanjut tanpa KursorAI"
+  rm -f /tmp/kursorai.deb
+fi
+
+# launcher KursorAI dari overlay cuma dipertahankan kalau binary-nya
+# benar-benar terpasang dan .deb-nya tidak membawa entri desktop sendiri
+# (kalau bawa, entri overlay dibuang biar tidak dobel di menu).
+if command -v kursorai >/dev/null 2>&1; then
+  for f in /usr/share/applications/*.desktop; do
+    [ "$f" = /usr/share/applications/kursorai.desktop ] && continue
+    if grep -qi '^Exec=.*kursorai' "$f" 2>/dev/null; then
+      rm -f /usr/share/applications/kursorai.desktop
+      echo "KursorAI: entri desktop bawaan .deb dipakai, entri overlay dibuang."
+      break
+    fi
+  done
+else
+  rm -f /usr/share/applications/kursorai.desktop
+  echo "PERINGATAN: binary kursorai tidak ada, launcher overlay dibuang."
+fi
+
 # locale + zona waktu default indonesia
 locale-gen id_ID.UTF-8 en_US.UTF-8 ms_MY.UTF-8 || true
 update-locale LANG=id_ID.UTF-8 LANGUAGE=id_ID:id:en_US:en || true

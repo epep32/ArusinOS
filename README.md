@@ -7,6 +7,10 @@ di tema gelap, `#0f766e` di tema terang, logo teks **ArusinOS.** dengan titik
 aksen dan garis aliran tipis. flat, tanpa gradasi, tanpa emoji, tanpa
 ai slop.
 
+website + pintu update tiga proyek (ArusinOS, Arus, KursorAI, versi
+rilis terbaru diambil live dari github):
+**https://epep32.github.io/ArusinOS/**
+
 ## isinya apa
 
 - basis ubuntu 24.04 lts (noble), dirakit dari debootstrap minimal,
@@ -22,6 +26,9 @@ ai slop.
   info sistem, tombol install, buka arus, pengaturan dasar
 - **Arus Browser bawaan** (lihat catatan jujur di bawah), plus netsurf
   sebagai browser cadangan yang super ringan
+- **KursorAI bawaan** (agent desktop gemini, lihat seksi ekosistem),
+  dibundel lewat fallback non-fatal: kalau gagal didapat, iso tetap
+  jadi tanpanya
 - installer grafis calamares, iso hybrid bisa boot uefi + bios lama
 - branding sendiri: os-release, hostname `arusinos`, wallpaper prosedural
   4 garis aliran, plymouth logo ArusinOS
@@ -78,6 +85,47 @@ alur di ci: workflow clone repo arus, terapkan patch, build paket
 iso tetap jadi tanpa arus, ada launcher `arusinos-install-arus` yang
 menjelaskan statusnya dan netsurf tetap tersedia. status arus bawaan
 baru terbukti setelah run ci pertama hijau, bukan sebelumnya.
+
+## ekosistem: arusinos + arus + kursorai
+
+tiga proyek satu arus: [ArusinOS](https://github.com/epep32/ArusinOS)
+distronya, [Arus Browser](https://github.com/epep32/arus-browser)
+browser bawaannya, [KursorAI](https://github.com/epep32/Kursorai)
+agent desktop-nya (gemini lihat layar, klik, ngetik, ada konfirmasi
+sebelum klik). website + pintu update ketiganya:
+https://epep32.github.io/ArusinOS/ (versi tiap proyek ditarik live
+dari rilis github, ada fallback statis kalau api-nya gagal).
+
+nyambungnya: iso arusinos membundel arus + kursorai; kursorai membuka
+tautan lewat browser default sistem, yang di arusinos adalah arus;
+bookmark arus bisa diekspor/diimpor sebagai fondasi sinkron. jujur:
+sinkron akun otomatis belum ada, belum ada server-nya.
+
+## soal KursorAI di iso
+
+workflow ci tidak berubah (job arus + welcome bikin .deb, job iso
+merakit iso), jadi `build/build-iso.sh` yang mengusahakan .deb
+kursorai sendiri, berurutan:
+
+1. `$KURSORAI_DEB` kalau diisi dan filenya valid;
+2. unduh aset `*.deb` dari rilis terbaru
+   [epep32/Kursorai](https://github.com/epep32/Kursorai/releases/latest)
+   lewat api github (python3 stdlib, tanpa jq);
+3. build dari sumber di runner iso: clone kursorai, pasang dependensi
+   tauri linux, rustup bila cargo belum ada, `tauri build --bundles deb`.
+
+semua langkah **non-fatal** dan dibatasi timeout (unduh 5 menit,
+clone 3 menit, pasang dependensi 15 menit, build 40 menit): gagal di
+mana pun = peringatan jelas di log, iso tetap jadi tanpa kursorai,
+dan launcher overlay-nya dibuang dari menu biar tidak ada ikon mati.
+`KURSORAI_SKIP=1` melewati bundel ini sama sekali (berguna buat build
+lokal). dependensi runtime-nya (webkit2gtk, gtk3, xdg-utils buat
+fallback buka browser) sudah ada di `build/packages.txt`.
+
+status jujur: rilis kursorai sekarang masih windows (build 8), versi
+linux sedang dibuat. jalur build-dari-sumber di atas belum teruji
+sampai ci benar-benar jalan; kalau gagal, iso tetap terbit tanpa
+kursorai, bukan build-nya yang mati.
 
 ## boot & mode aman
 

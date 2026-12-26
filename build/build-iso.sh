@@ -14,6 +14,183 @@ CHROOT="$WORK/chroot"
 ISOTREE="$WORK/iso-tree"
 ARUS_DEB="${ARUS_DEB:-}"   # path .deb Arus hasil CI, boleh kosong
 WELCOME_DEB="${WELCOME_DEB:-}" # path .deb ArusinOS Welcome hasil CI
+KURSORAI_DEB="${KURSORAI_DEB:-}" # path .deb KursorAI, boleh kosong (lihat fallback di bawah)
+KURSORAI_SKIP="${KURSORAI_SKIP:-}" # isi 1 buat melewati bundel KursorAI sama sekali
+
+# --- kursorai: mulai -------------------------------------------------------
+# KursorAI dibundel TANPA mengubah workflow CI: workflow cuma memberi
+# ARUS_DEB/WELCOME_DEB, jadi skrip ini yang mengusahakan .deb KursorAI
+# sendiri, berurutan:
+#   1. $KURSORAI_DEB kalau diisi dan filenya ada;
+#   2. unduh aset *.deb dari rilis terbaru epep32/Kursorai (GitHub API);
+#   3. build dari sumber di mesin build ini (clone + dependensi Tauri
+#      Linux + rustup bila perlu + tauri build --bundles deb).
+# SEMUA langkah non-fatal dan dibatasi timeout: gagal di mana pun =
+# peringatan jelas, ISO tetap jadi tanpa KursorAI (pola jujur yang sama
+# seperti Arus). Fungsi-fungsi ini tidak mengandalkan set -e (mereka
+# dipanggil dari konteks kondisional), semua kegagalan dicek eksplisit.
+
+# cek file .deb masuk akal: ada, tidak kosong, dan dpkg-deb bisa membacanya
+kursorai_deb_valid() {
+  [ -s "$1" ] || return 1
+  if command -v dpkg-deb >/dev/null 2>&1; then
+    dpkg-deb --info "$1" >/dev/null 2>&1 || return 1
+  fi
+  return 0
+}
+
+# langkah 2: unduh .deb dari rilis terbaru GitHub. $1 = path tujuan.
+kursorai_dari_rilis() {
+  local tujuan="$1" url rc
+  command -v python3 >/dev/null 2>&1 || return 1
+  command -v curl >/dev/null 2>&1 || return 1
+  # python3 stdlib saja (tanpa jq): cari aset *.deb, utamakan amd64.
+  # exit 3 = rilis ada tapi tidak ada aset .deb; exit lain = API gagal.
+  url="$(timeout 60 python3 - <<'PY'
+import json, os, sys, urllib.request
+req = urllib.request.Request(
+    "https://api.github.com/repos/epep32/Kursorai/releases/latest",
+    headers={"Accept": "application/vnd.github+json",
+             "User-Agent": "arusinos-build"})
+token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+if token:
+    req.add_header("Authorization", "Bearer " + token)
+try:
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = json.load(r)
+except Exception as e:
+    print(f"api github gagal: {e}", file=sys.stderr)
+    sys.exit(1)
+debs = [a for a in data.get("assets", [])
+        if a.get("name", "").lower().endswith(".deb")]
+if not debs:
+    print("rilis terbaru kursorai belum punya aset .deb", file=sys.stderr)
+    sys.exit(3)
+debs.sort(key=lambda a: 0 if ("amd64" in a["name"] or "x86_64" in a["name"]) else 1)
+print(debs[0]["browser_download_url"])
+PY
+  )"
+  rc=$?
+  if [ "$rc" -ne 0 ] || [ -z "$url" ]; then
+    if [ "$rc" -eq 3 ]; then
+      echo "KursorAI: rilis terbaru belum ada .deb linux, coba build dari sumber."
+    else
+      echo "KursorAI: cek rilis github gagal (rc=$rc), coba build dari sumber."
+    fi
+    return 1
+  fi
+  echo "KursorAI: unduh .deb dari rilis: $url"
+  timeout 300 curl -fL --retry 2 --connect-timeout 20 --max-time 280 \
+    -o "$tujuan" "$url" || return 1
+  kursorai_deb_valid "$tujuan" || return 1
+  return 0
+}
+
+# langkah 3: build .deb dari sumber di mesin build ini. $1 = path tujuan.
+kursorai_dari_sumber() {
+  local tujuan="$1" tmp src deb sudo_cmd=""
+  tmp="$(mktemp -d)" || return 1
+  src="$tmp/Kursorai"
+  [ "$(id -u)" -ne 0 ] && sudo_cmd="sudo"
+
+  echo "KursorAI: build dari sumber (clone epep32/Kursorai)..."
+  timeout 180 git clone --depth 1 \
+    https://github.com/epep32/Kursorai.git "$src" || { rm -rf "$tmp"; return 1; }
+
+  # dependensi build Tauri linux + xcap/enigo. apt di runner iso memang
+  # belum punya ini (job arus/welcome yang biasanya memasangnya).
+  if command -v apt-get >/dev/null 2>&1; then
+    local pkgs="build-essential pkg-config file patchelf git curl \
+      libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+      librsvg2-dev libxdo-dev libxcb-randr0-dev libxcb-xtest0-dev \
+      libxcb-shape0-dev libxcb-xfixes0-dev libdbus-1-dev \
+      libpipewire-0.3-dev libspa-0.2-dev libxkbcommon-dev libgbm-dev \
+      clang libclang-dev"
+    command -v npm >/dev/null 2>&1 || pkgs="$pkgs nodejs npm"
+    # shellcheck disable=SC2086
+    timeout 900 $sudo_cmd apt-get update -o Acquire::Retries=3 \
+      && timeout 900 $sudo_cmd apt-get install -y --no-install-recommends $pkgs \
+      || { echo "KursorAI: pasang dependensi build gagal."; rm -rf "$tmp"; return 1; }
+  else
+    echo "KursorAI: apt-get tidak ada, lewati pasang dependensi build."
+  fi
+
+  # rust: pakai yang sudah ada (runner github biasanya punya), kalau
+  # tidak ada pasang rustup profil minimal.
+  export PATH="$HOME/.cargo/bin:/root/.cargo/bin:/home/runner/.cargo/bin:$PATH"
+  if ! command -v cargo >/dev/null 2>&1; then
+    echo "KursorAI: cargo tidak ada, pasang rustup..."
+    timeout 120 curl -fsSL --proto '=https' --tlsv1.2 \
+      https://sh.rustup.rs -o "$tmp/rustup.sh" \
+      && timeout 600 sh "$tmp/rustup.sh" -y --profile minimal \
+      || { echo "KursorAI: pasang rustup gagal."; rm -rf "$tmp"; return 1; }
+    export PATH="$HOME/.cargo/bin:$PATH"
+  fi
+  command -v cargo >/dev/null 2>&1 || { rm -rf "$tmp"; return 1; }
+  command -v npm >/dev/null 2>&1 || { echo "KursorAI: npm tidak ada."; rm -rf "$tmp"; return 1; }
+
+  # konfigurasi bundle linux: target deb saja, ikon png saja (.ico itu
+  # buat windows), dependensi runtime dinyatakan di .deb-nya.
+  [ -f "$src/src-tauri/icons/icon.png" ] || {
+    mkdir -p "$src/src-tauri/icons"
+    python3 "$ROOT/scripts/make-icon.py" "$src/src-tauri/icons/icon.png" \
+      >/dev/null 2>&1 || true
+  }
+  timeout 60 python3 - "$src/src-tauri/tauri.conf.json" <<'PY' || { rm -rf "$tmp"; return 1; }
+import json, sys
+p = sys.argv[1]
+c = json.load(open(p))
+b = c.setdefault("bundle", {})
+b["targets"] = ["deb"]
+b["icon"] = ["icons/icon.png"]
+b.setdefault("linux", {}).setdefault("deb", {})["depends"] = [
+    "libwebkit2gtk-4.1-0", "libgtk-3-0t64", "xdg-utils"]
+json.dump(c, open(p, "w"), indent=2)
+PY
+
+  echo "KursorAI: tauri build --bundles deb (bisa belasan menit)..."
+  ( cd "$src" \
+    && timeout 600 npm install --no-save @tauri-apps/cli@^2 \
+    && CI=true timeout 2400 npx tauri build --bundles deb ) \
+    || { echo "KursorAI: tauri build gagal/timeout."; rm -rf "$tmp"; return 1; }
+
+  deb="$(ls "$src"/src-tauri/target/release/bundle/deb/*.deb 2>/dev/null | head -1)"
+  if [ -z "$deb" ] || ! kursorai_deb_valid "$deb"; then
+    echo "KursorAI: hasil build .deb tidak ditemukan/tidak valid."
+    rm -rf "$tmp"; return 1
+  fi
+  cp "$deb" "$tujuan" || { rm -rf "$tmp"; return 1; }
+  rm -rf "$tmp"
+  return 0
+}
+
+# pintu masuk: $1 = path tujuan .deb. rc 0 = .deb siap di tujuan.
+ambil_kursorai_deb() {
+  local tujuan="$1"
+  if [ -n "$KURSORAI_SKIP" ]; then
+    echo "::warning::KURSORAI_SKIP diisi, ISO dibangun tanpa KursorAI."
+    return 1
+  fi
+  if [ -n "$KURSORAI_DEB" ]; then
+    if kursorai_deb_valid "$KURSORAI_DEB"; then
+      echo "KursorAI .deb dari KURSORAI_DEB: $KURSORAI_DEB"
+      cp "$KURSORAI_DEB" "$tujuan" && return 0
+    fi
+    echo "::warning::KURSORAI_DEB=$KURSORAI_DEB tidak ada/tidak valid, coba fallback."
+  fi
+  if kursorai_dari_rilis "$tujuan"; then
+    echo "KursorAI .deb dari rilis github siap."
+    return 0
+  fi
+  if kursorai_dari_sumber "$tujuan"; then
+    echo "KursorAI .deb hasil build sumber siap."
+    return 0
+  fi
+  echo "::warning::KursorAI gagal didapat (rilis + build sumber), ISO dibangun tanpa KursorAI."
+  rm -f "$tujuan"
+  return 1
+}
+# --- kursorai: selesai -----------------------------------------------------
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "build-iso.sh butuh root (debootstrap + mount). pakai sudo." >&2
@@ -63,6 +240,14 @@ if [ -n "$WELCOME_DEB" ] && [ -f "$WELCOME_DEB" ]; then
   cp "$WELCOME_DEB" "$CHROOT/tmp/arusinos-welcome.deb"
 else
   echo "PERINGATAN: ArusinOS Welcome .deb tidak ada, ISO dibangun tanpanya."
+fi
+# KursorAI: env -> unduh rilis -> build sumber, semua non-fatal
+# (lihat ambil_kursorai_deb di atas). Gagal = ISO tetap jadi tanpanya,
+# dan chroot-setup membuang launcher overlay-nya biar tidak ada ikon mati.
+if ambil_kursorai_deb "$CHROOT/tmp/kursorai.deb"; then
+  echo "KursorAI .deb siap dibundel: $(du -h "$CHROOT/tmp/kursorai.deb" | cut -f1)"
+else
+  echo "PERINGATAN: KursorAI tidak terbundel di ISO ini."
 fi
 
 # --- 3. pasang paket di dalam chroot ---------------------------------------
