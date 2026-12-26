@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arus. — ArusinOS, Arus Browser, KursorAI</title>
+<meta name="description" content="Tiga proyek open source epep32 (Alvino): ArusinOS distro turunan Ubuntu, Arus Browser Rust buat Windows dan Android, KursorAI desktop agent Windows.">
+<style>
+:root{--bg:#161a1e;--panel:#20242a;--teal:#35c4b5;--teal2:#0f766e;--fg:#e8ecef;--mut:#9aa3ab;--line:#2b323a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1020px;margin:auto;padding:0 20px}
+/* garis aliran latar */
+.flow{position:fixed;inset:auto 0 0 0;height:46vh;pointer-events:none;opacity:.55;z-index:0}
+.flow path{fill:none;stroke-linecap:round;stroke-dasharray:14 22;animation:arus 7s linear infinite}
+.flow path:nth-child(1){stroke:var(--teal);stroke-width:3}
+.flow path:nth-child(2){stroke:#24998c;stroke-width:2.4;animation-duration:9s}
+.flow path:nth-child(3){stroke:#177a6f;stroke-width:1.8;animation-duration:11s}
+.flow path:nth-child(4){stroke:var(--teal2);stroke-width:1.2;animation-duration:13s}
+@keyframes arus{to{stroke-dashoffset:-360}}
+header,main,footer{position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.logo i{color:var(--teal);font-style:normal;animation:denyut 2.6s ease-in-out infinite;display:inline-block}
+@keyframes denyut{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+nav .taut a{color:var(--mut);text-decoration:none;margin-left:18px;font-size:.95rem;transition:color .2s}
+nav .taut a:hover{color:var(--teal)}
+.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(3.2rem,13vw,7.5rem);line-height:.98;font-weight:800;letter-spacing:-.045em}
+.hero h1 .kata{display:inline-block;opacity:0;transform:translateY(34px);animation:naik .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .kata:nth-child(2){animation-delay:.14s;color:var(--teal)}
+.hero h1 .kata:nth-child(3){animation-delay:.28s}
+@keyframes naik{to{opacity:1;transform:none}}
+.hero p{max-width:620px;color:var(--mut);margin-top:20px;font-size:1.1rem;opacity:0;animation:naik .8s .45s cubic-bezier(.2,.8,.2,1) forwards}
+.garis{width:180px;height:4px;background:var(--teal);border-radius:99px;margin-top:28px;transform-origin:left;animation:memanjang 1.1s .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes memanjang{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* kartu proyek */
+.proyek{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:36px 0 12px}
+.kartu{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;opacity:0;transform:translateY(42px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .25s}
+.kartu.tampil{opacity:1;transform:none}
+.kartu:hover{transform:translateY(-6px);border-color:var(--teal2)}
+.kartu .ikon{width:52px;height:52px;border-radius:14px;background:#12211f;display:grid;place-items:center;margin-bottom:16px}
+.kartu .ikon svg{stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kartu:hover .ikon svg{animation:goyang .6s ease}
+@keyframes goyang{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}65%{transform:rotate(6deg)}}
+.kartu h2{font-size:1.55rem;letter-spacing:-.02em}
+.kartu h2 i{color:var(--teal);font-style:normal}
+.kartu .jenis{color:var(--teal);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.kartu p{color:var(--mut);margin:10px 0 16px;font-size:.97rem}
+.fakta{list-style:none;padding:0;margin:0 0 20px;font-size:.92rem}
+.fakta li{padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.fakta b{color:var(--fg);font-weight:600;text-align:right}
+.fakta span{color:var(--mut)}
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+.btn{display:inline-block;padding:10px 18px;border-radius:99px;border:2px solid var(--teal);text-decoration:none;font-weight:700;font-size:.93rem;transition:transform .18s,background .18s,color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.isi{background:var(--teal);color:#08191b}
+.btn.isi:hover{background:#4fd6c7}
+.btn.polos{border-color:var(--line);color:var(--mut)}
+.btn.polos:hover{color:var(--fg);border-color:var(--teal2)}
+.jujur{border-left:4px solid var(--teal2);padding:4px 0 4px 18px;color:var(--mut);max-width:720px;margin:34px 0}
+.jujur b{color:var(--fg)}
+/* pita jalan */
+.pita{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin:44px 0 0;white-space:nowrap}
+.pita div{display:inline-block;animation:jalan 26s linear infinite;color:var(--mut);font-weight:700;letter-spacing:.06em}
+.pita b{color:var(--teal)}
+@keyframes jalan{to{transform:translateX(-50%)}}
+footer{color:var(--mut);font-size:.9rem;padding:34px 0 110px}
+footer a{color:var(--teal);text-decoration:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero h1 .kata,.hero p,.kartu{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg class="flow" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 90 C 260 30, 480 150, 760 95 S 1240 40, 1480 100"/>
+  <path d="M-40 170 C 280 110, 520 225, 800 172 S 1260 118, 1480 178"/>
+  <path d="M-40 250 C 300 195, 560 300, 840 250 S 1280 200, 1480 255"/>
+  <path d="M-40 330 C 320 282, 600 375, 880 328 S 1300 285, 1480 335"/>
+</svg>
+
+<div class="wrap">
+<header>
+  <nav>
+    <a class="logo" href="#">Arus<i>.</i></a>
+    <div class="taut">
+      <a href="#arusinos">ArusinOS</a>
+      <a href="#arus">Arus Browser</a>
+      <a href="#kursorai">KursorAI</a>
+    </div>
+  </nav>
+  <div class="hero">
+    <h1><span class="kata">tiga</span> <span class="kata">proyek,</span> <span class="kata">satu arus.</span></h1>
+    <p>Open source semua, lisensi MIT, dibikin bareng Muse dan dites di PC asli. Distro Linux, browser, sama desktop agent, warnanya sama, namanya nyambung.</p>
+    <div class="garis" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main>
+<section class="proyek" aria-label="Daftar proyek">
+
+  <article class="kartu" id="arusinos">
+    <div class="ikon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3v13"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg></div>
+    <p class="jenis">distro linux</p>
+    <h2>ArusinOS<i>.</i></h2>
+    <p>Turunan Ubuntu, desktop XFCE, taskbar ala Windows, bahasa Indonesia, Arus Browser bawaan. Buat PC kentang yang masih mau hidup.</p>
+    <ul class="fakta">
+      <li><span>rilis</span><b>0.1.0 build 17</b></li>
+      <li><span>ukuran ISO</span><b>1,46 GB</b></li>
+      <li><span>ram minimum</span><b>2 GB</b></li>
+      <li><span>installer</span><b>Calamares</b></li>
+    </ul>
+    <div class="btns">
+      <a class="btn isi" href="https://github.com/epep32/ArusinOS/releases/latest">Unduh ISO</a>
+      <a class="btn polos" href="https://github.com/epep32/ArusinOS">Kode sumber</a>
+    </div>
+  </article>
+
+  <article class="kartu" id="arus">
+    <div class="ikon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.5 3 14.5 0 18"/><path d="M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+    <p class="jenis">browser rust</p>
+    <h2>Arus<i>.</i></h2>
+    <p>Shell Rust (Tauri v2) buat Windows dan Android. Tab sidebar ala Arc, homepage ala Chrome, pengaturan ala Edge, tapi tetap enteng dan tetap Arus.</p>
+    <ul class="fakta">
+      <li><span>platform</span><b>Windows + Android</b></li>
+      <li><span>extension</span><b>Chrome Web Store</b></li>
+      <li><span>tab privat</span><b>ember, nutup sendiri</b></li>
+      <li><span>lisensi</span><b>MIT</b></li>
+    </ul>
+    <div class="btns">
+      <a class="btn isi" href="https://github.com/epep32/arus-browser/releases/latest">Unduh Arus</a>
+      <a class="btn polos" href="https://epep32.github.io/arus-browser/">Lisensi &amp; kredit</a>
+    </div>
+  </article>
+
+  <article class="kartu" id="kursorai">
+    <div class="ikon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6 3l13 9-7.5 1.5L8 21z"/></svg></div>
+    <p class="jenis">desktop agent</p>
+    <h2>KursorAI<i>.</i></h2>
+    <p>Agent Windows yang lihat layar, mikir pakai Gemini, terus klik dan ngetik sendiri. Ada konfirmasi sebelum klik, jadi nggak asal jalan.</p>
+    <ul class="fakta">
+      <li><span>rilis</span><b>build 8</b></li>
+      <li><span>model</span><b>Gemini</b></li>
+      <li><span>platform</span><b>Windows</b></li>
+      <li><span>lisensi</span><b>MIT</b></li>
+    </ul>
+    <div class="btns">
+      <a class="btn isi" href="https://github.com/epep32/Kursorai/releases/latest">Unduh KursorAI</a>
+      <a class="btn polos" href="https://github.com/epep32/Kursorai">Kode sumber</a>
+    </div>
+  </article>
+
+</section>
+
+<p class="jujur"><b>status jujur:</b> ISO ArusinOS sudah jadi dan bisa diunduh, tapi boot dan installer-nya belum teruji di PC asli. Wi-Fi, audio, dan update sistem juga belum diklaim aman sebelum dites. Arus Browser sudah jalan di PC dan HP, termasuk PC warnet. KursorAI build 8 masih nunggu tes di PC asli.</p>
+
+<div class="pita" aria-hidden="true"><div>ARUSINOS <b>·</b> ARUS BROWSER <b>·</b> KURSORAI <b>·</b> OPEN SOURCE <b>·</b> MIT <b>·</b> RUST <b>·</b> ARUSINOS <b>·</b> ARUS BROWSER <b>·</b> KURSORAI <b>·</b> OPEN SOURCE <b>·</b> MIT <b>·</b> RUST <b>·</b>&nbsp;</div></div>
+</main>
+
+<footer>
+  © 2026 epep32 (Alvino). Lisensi MIT buat kode sendiri, paket Ubuntu dan kernel Linux tetap lisensi mereka.
+  Semua proyek ada di <a href="https://github.com/epep32">github.com/epep32</a>.
+</footer>
+</div>
+
+<script>
+const kartu=document.querySelectorAll(".kartu");
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const io=new IntersectionObserver(es=>{
+    es.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add("tampil"), i*140); io.unobserve(e.target);} });
+  },{threshold:.18});
+  kartu.forEach(k=>io.observe(k));
+}else{
+  kartu.forEach(k=>k.classList.add("tampil"));
+}
+</script>
+</body>
+</html>
