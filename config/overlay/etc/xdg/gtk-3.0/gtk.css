@@ -1,0 +1,12 @@
+/* aksen teal arusinos di atas arc-dark (mirip zorin, identitas arus) */
+@define-color arusinos_teal #0f766e;
+@define-color arusinos_teal_bright #35c4b5;
+selection, *:selected { background-color: @arusinos_teal; color: #ffffff; }
+button.suggested-action { background-color: @arusinos_teal; color: #ffffff; }
+button.suggested-action:hover { background-color: @arusinos_teal_bright; color: #10201d; }
+entry:focus, spinbutton:focus { border-color: @arusinos_teal_bright; }
+progressbar progress { background-color: @arusinos_teal_bright; }
+switch:checked { background-color: @arusinos_teal; }
+.xfce4-panel { background-color: #161a1e; color: #e8ecef; }
+.xfce4-panel button:hover { background-color: #20242a; box-shadow: inset 0 -2px @arusinos_teal_bright; }
+.xfce4-panel button:checked { background-color: #20242a; box-shadow: inset 0 -2px @arusinos_teal_bright; }

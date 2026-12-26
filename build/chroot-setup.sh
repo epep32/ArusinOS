@@ -108,14 +108,37 @@ BACKSPACE="guess"
 KB
 ln -sf /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
 
-# layanan: networkmanager + lightdm nyala, yang berat-berat mati
-systemctl enable NetworkManager lightdm 2>/dev/null || true
+# layanan: networkmanager + lightdm + ntp + dns nyala, yang berat mati
+systemctl enable NetworkManager lightdm systemd-timesyncd \
+  systemd-resolved 2>/dev/null || true
 systemctl disable apt-daily.timer apt-daily-upgrade.timer \
   man-db.timer 2>/dev/null || true
 
-# plymouth tema arusinos
-plymouth-set-default-theme arusinos 2>/dev/null || \
-  plymouth-set-default-theme spinner 2>/dev/null || true
+# plymouth tema arusinos, bukan ubuntu: buang tema ubuntu bawaan paket
+# plymouth-themes biar logo ubuntu tidak bisa muncul lagi, lalu kunci
+# tema default-nya. (build 17 tampil logo ubuntu karena tema script
+# arusinos tidak punya plymouth-label + logo gambar.)
+rm -rf /usr/share/plymouth/themes/ubuntu-logo \
+  /usr/share/plymouth/themes/ubuntu-text
+mkdir -p /etc/plymouth
+printf '[Daemon]\nTheme=arusinos\nShowDelay=0\nDeviceTimeout=8\n' \
+  > /etc/plymouth/plymouthd.conf
+plymouth-set-default-theme arusinos 2>/dev/null || true
+grep -q '^Theme=arusinos' /etc/plymouth/plymouthd.conf || \
+  echo "::warning::plymouth theme bukan arusinos"
+
+# sisa entri nama lama dari paket/overlay lama: instal sihos dkk dibuang,
+# entri calamares generik juga (yang resmi arusinos-install.desktop)
+find /usr/share/applications /etc/xdg/autostart -maxdepth 1 \
+  \( -iname '*sihos*' -o -iname '*arusos*' \) ! -iname '*arusinos*' \
+  -delete 2>/dev/null || true
+rm -f /usr/share/applications/calamares.desktop
+
+# dns bersih: /etc/resolv.conf di chroot itu salinan mesin build github
+# (search internal.cloudapp.net, ketahuan di tes build 17). Ganti symlink
+# ke stub systemd-resolved, dns aslinya dari networkmanager/dhcp.
+rm -f /etc/resolv.conf
+ln -s /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 
 # initramfs harus tahu casper + plymouth
 update-initramfs -u -k all

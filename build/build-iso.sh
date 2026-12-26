@@ -30,19 +30,12 @@ debootstrap --variant=minbase --components=main,universe,multiverse \
 
 # --- 2. overlay branding + config (sebelum paket, biar pin snapd berlaku) --
 cp -a "$ROOT/config/overlay/." "$CHROOT/"
-# sisa nama lama ArusOS di repo (snapshot push tidak bisa menghapus file)
-rm -rf "$CHROOT/etc/calamares/branding/arusos" \
-  "$CHROOT/usr/share/plymouth/themes/arusos" \
-  "$CHROOT/usr/share/themes/ArusOS" \
-  "$CHROOT/usr/share/backgrounds/arusos" \
-  "$CHROOT/etc/xdg/autostart/arusos-welcome.desktop" \
-  "$CHROOT/usr/share/applications/arusos-welcome.desktop" \
-  "$CHROOT/usr/share/applications/arusos-install.desktop" \
-  "$CHROOT/usr/local/bin/arusos-install-arus" \
-  "$CHROOT/usr/share/icons/hicolor/scalable/apps/arusos.svg" \
-  "$CHROOT/etc/lightdm/lightdm.conf.d/50-arusos.conf" \
-  "$CHROOT/etc/systemd/zram-generator.conf.d/arusos.conf" \
-  "$CHROOT/etc/sysctl.d/99-arusos.conf"
+# sisa nama lama SihOS/ArusOS di repo (snapshot push tidak bisa menghapus
+# file, jadi file lama tetap ikut ke-clone di CI). Hapus semua path
+# bernama sihos/arusos yang bukan arusinos, termasuk entri installer
+# "instal sihos" yang ketahuan di tes build 17.
+find "$CHROOT" -depth \( -iname '*sihos*' -o -iname '*arusos*' \) \
+  ! -iname '*arusinos*' -exec rm -rf {} + 2>/dev/null || true
 
 # wallpaper + logo prosedural (png stdlib, tanpa PIL, tanpa biner di repo)
 python3 "$ROOT/scripts/make-wallpaper.py" \
@@ -52,6 +45,10 @@ python3 "$ROOT/scripts/make-icon.py" \
   "$CHROOT/etc/calamares/branding/arusinos/logo.png"
 cp "$CHROOT/etc/calamares/branding/arusinos/logo.png" \
   "$CHROOT/etc/calamares/branding/arusinos/welcome.png"
+# logo plymouth (tema script memuat logo.png dari folder temanya)
+mkdir -p "$CHROOT/usr/share/plymouth/themes/arusinos"
+cp "$CHROOT/etc/calamares/branding/arusinos/logo.png" \
+  "$CHROOT/usr/share/plymouth/themes/arusinos/logo.png"
 
 # Arus .deb kalau ada dari CI; kalau nggak ada, ISO tetap jadi dan
 # launcher arusinos-install-arus menjelaskan statusnya (jujur, bukan diam).
@@ -102,8 +99,10 @@ printf '%s' "$(du -sx --block-size=1 "$CHROOT" | cut -f1)" \
 
 # --- 6. grub + metadata -----------------------------------------------------
 cat > "$ISOTREE/boot/grub/grub.cfg" <<'GRUB'
-set timeout=5
+set timeout=10
 set default=0
+set menu_color_normal=white/black
+set menu_color_highlight=black/cyan
 insmod part_gpt
 insmod part_msdos
 insmod fat
@@ -114,7 +113,7 @@ menuentry "ArusinOS. - coba tanpa install" {
     linux /casper/vmlinuz boot=casper quiet splash ---
     initrd /casper/initrd
 }
-menuentry "ArusinOS. - mode aman (grafis dasar)" {
+menuentry "ArusinOS. - safe graphics / mode aman (nomodeset, buat nvidia lama)" {
     linux /casper/vmlinuz boot=casper nomodeset ---
     initrd /casper/initrd
 }

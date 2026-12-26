@@ -74,7 +74,24 @@ os-prober
 plymouth
 plymouth-themes
 systemd-zram-generator
+# tema mirip zorin lite (xfce): arc dark + papirus + inter, aksen teal arus
+arc-theme
+papirus-icon-theme
+fonts-inter
+# codec video buat webkitgtk/arus (youtube h.264): gstreamer plugin
+# bad/ugly/libav dari arsip ubuntu (multiverse), lisensi & paten codec
+# mengikuti paketnya masing-masing, bukan MIT arusinos
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+gstreamer1.0-libav
+gstreamer1.0-pulseaudio
+gstreamer1.0-gl
 # util
+xinput
+systemd-timesyncd
+plymouth-label
 htop
 nano
 less

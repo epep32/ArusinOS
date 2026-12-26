@@ -1,13 +1,33 @@
-// ArusinOS plymouth: latar gelap, teks logo, garis aliran. tanpa gambar.
+// ArusinOS plymouth: latar gelap #161a1e, logo A aliran teal, titik progres.
+// logo.png digenerate build-iso.sh dari scripts/make-icon.py.
 Window.SetBackgroundTopColor(0.086, 0.102, 0.118);
 Window.SetBackgroundBottomColor(0.086, 0.102, 0.118);
 
-logo = Image.Text("ArusinOS.", 0.91, 0.93, 0.94, 1, "DejaVu Sans Bold 42");
-sprite = Sprite(logo);
-sprite.SetPosition(Window.GetWidth() / 2 - logo.GetWidth() / 2,
-                   Window.GetHeight() / 2 - logo.GetHeight() / 2, 10);
+logo_image = Image("logo.png");
+logo = Sprite(logo_image);
+logo.SetPosition(Window.GetWidth() / 2 - logo_image.GetWidth() / 2,
+                 Window.GetHeight() / 2 - logo_image.GetHeight() / 2 - 30, 10);
 
+title = Image.Text("ArusinOS.", 0.91, 0.93, 0.94, 1, "Inter Bold 32");
+title_sprite = Sprite(title);
+title_sprite.SetPosition(Window.GetWidth() / 2 - title.GetWidth() / 2,
+                         Window.GetHeight() / 2 + logo_image.GetHeight() / 2 - 10, 10);
+
+// titik aliran teal di bawah judul, nyala bergiliran ikut progres boot
+dots = [];
+for (i = 0; i < 4; i++) {
+  dot_image = Image.Text(".", 0.21, 0.77, 0.71, 0.25, "Inter Bold 36");
+  dot = Sprite(dot_image);
+  dot.SetPosition(Window.GetWidth() / 2 - 36 + i * 24,
+                  Window.GetHeight() / 2 + logo_image.GetHeight() / 2 + 34, 10);
+  dots[i] = dot;
+}
 fun progress_callback(duration, progress) {
-  // garis aliran: titik teal bergerak pelan di bawah logo
+  for (i = 0; i < 4; i++) {
+    if (progress * 4 > i)
+      dots[i].SetOpacity(1);
+    else
+      dots[i].SetOpacity(0.25);
+  }
 }
 Plymouth.SetBootProgressFunction(progress_callback);

@@ -23,8 +23,13 @@ ai slop.
 - **Arus Browser bawaan** (lihat catatan jujur di bawah), plus netsurf
   sebagai browser cadangan yang super ringan
 - installer grafis calamares, iso hybrid bisa boot uefi + bios lama
-- branding sendiri: os-release, hostname `arusinos`, wallpaper prosedural,
-  tema gtk/xfce, plymouth sederhana
+- branding sendiri: os-release, hostname `arusinos`, wallpaper prosedural
+  4 garis aliran, plymouth logo ArusinOS
+- tampilan mirip zorin lite (sama-sama xfce): tema arc-dark, ikon
+  papirus-dark, font inter, panel bawah 48px, aksen teal arus
+- codec video gstreamer (plugins bad/ugly + libav dari arsip ubuntu,
+  komponen multiverse) biar youtube h.264 jalan di arus/webkitgtk.
+  lisensi dan paten codec itu mengikuti paketnya, bukan MIT arusinos
 
 ## bahasa
 
@@ -73,6 +78,14 @@ alur di ci: workflow clone repo arus, terapkan patch, build paket
 iso tetap jadi tanpa arus, ada launcher `arusinos-install-arus` yang
 menjelaskan statusnya dan netsurf tetap tersedia. status arus bawaan
 baru terbukti setelah run ci pertama hijau, bukan sebelumnya.
+
+## boot & mode aman
+
+di menu grub iso ada dua pilihan utama: **coba tanpa install** (normal)
+dan **safe graphics / mode aman (nomodeset)** buat gpu nvidia lama yang
+driver nouveau-nya bikin layar boot freeze (ketahuan di laptop hp alvino
+pada tes build 17). kalau boot normal nyangkut di logo, restart dan
+pilih safe graphics.
 
 ## cara build
 
