@@ -143,18 +143,51 @@ systemctl enable NetworkManager lightdm systemd-timesyncd \
 systemctl disable apt-daily.timer apt-daily-upgrade.timer \
   man-db.timer 2>/dev/null || true
 
-# plymouth tema arusinos, bukan ubuntu: buang tema ubuntu bawaan paket
-# plymouth-themes biar logo ubuntu tidak bisa muncul lagi, lalu kunci
-# tema default-nya. (build 17 tampil logo ubuntu karena tema script
-# arusinos tidak punya plymouth-label + logo gambar.)
+# plymouth tema arusinos, bukan ubuntu. Di Ubuntu tema yang masuk
+# initramfs dipilih hook plymouth dari update-alternatives
+# default.plymouth, BUKAN dari Theme= di plymouthd.conf dan bukan
+# plymouth-set-default-theme (perintah itu tidak ada di paket Ubuntu).
+# Build 27 terbukti: plymouthd.conf sudah Theme=arusinos, tapi
+# default.plymouth masih menunjuk bgrt, jadi initrd cuma membawa
+# bgrt/spinner + watermark logo ubuntu dan tema arusinos tidak masuk
+# sama sekali. Daftarkan arusinos sebagai alternative prioritas
+# tertinggi lalu kunci pilihannya.
 rm -rf /usr/share/plymouth/themes/ubuntu-logo \
   /usr/share/plymouth/themes/ubuntu-text
+rm -f /usr/share/plymouth/ubuntu-logo.png \
+  /usr/share/plymouth/themes/spinner/watermark.png
 mkdir -p /etc/plymouth
 printf '[Daemon]\nTheme=arusinos\nShowDelay=0\nDeviceTimeout=8\n' \
   > /etc/plymouth/plymouthd.conf
-plymouth-set-default-theme arusinos 2>/dev/null || true
+update-alternatives --install \
+  /usr/share/plymouth/themes/default.plymouth default.plymouth \
+  /usr/share/plymouth/themes/arusinos/arusinos.plymouth 200
+update-alternatives --set default.plymouth \
+  /usr/share/plymouth/themes/arusinos/arusinos.plymouth
 grep -q '^Theme=arusinos' /etc/plymouth/plymouthd.conf || \
   echo "::warning::plymouth theme bukan arusinos"
+update-alternatives --query default.plymouth | \
+  grep -q '^Value: /usr/share/plymouth/themes/arusinos/arusinos.plymouth' || \
+  echo "::warning::default.plymouth bukan arusinos"
+# font Inter buat teks tema script: hook plymouth cuma menyalin font
+# ubuntu ke initrd, jadi salin Inter-Bold sendiri. Nama hook diawali
+# "arusinos" biar jalan sebelum hook plymouth yang menjalankan fc-cache.
+mkdir -p /etc/initramfs-tools/hooks
+cat > /etc/initramfs-tools/hooks/arusinos-plymouth <<'HOOK'
+#!/bin/sh
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+  prereqs) prereqs; exit 0 ;;
+esac
+. /usr/share/initramfs-tools/hook-functions
+if [ -f /usr/share/fonts/opentype/inter/Inter-Bold.otf ]; then
+  mkdir -p "${DESTDIR}/usr/share/fonts/opentype/inter"
+  cp /usr/share/fonts/opentype/inter/Inter-Bold.otf \
+    "${DESTDIR}/usr/share/fonts/opentype/inter/"
+fi
+HOOK
+chmod +x /etc/initramfs-tools/hooks/arusinos-plymouth
 
 # sisa entri nama lama dari paket/overlay lama: instal sihos dkk dibuang,
 # entri calamares generik juga (yang resmi arusinos-install.desktop)
