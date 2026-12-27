@@ -33,7 +33,15 @@ rilis terbaru diambil live dari github):
 - branding sendiri: os-release, hostname `arusinos`, wallpaper prosedural
   4 garis aliran, plymouth logo ArusinOS
 - tampilan mirip zorin lite (sama-sama xfce): tema arc-dark, ikon
-  papirus-dark, font inter, panel bawah 48px, aksen teal arus
+  papirus-dark, font inter, aksen teal arus. panel bawah 52px:
+  tombol start ArusinOS di kiri, ikon pin (arus, file, terminal,
+  pengaturan) dan aplikasi berjalan di tengah, systray, volume,
+  dan jam di kanan. desktop bersih tanpa ikon bawaan
+- wallpaper bawaan 4 garis aliran teal dipasang otomatis saat
+  login pertama ke monitor yang benar-benar terdeteksi
+  (`arusinos-wallpaper-default`), karena nama konektor monitor
+  beda di tiap mesin; sesudah itu wallpaper pilihan pengguna
+  tidak ditimpa lagi
 - codec video gstreamer (plugins bad/ugly + libav dari arsip ubuntu,
   komponen multiverse) biar youtube h.264 jalan di arus/webkitgtk.
   lisensi dan paten codec itu mengikuti paketnya, bukan MIT arusinos

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Arusin Browser
+Comment=Browser ringan bershell Rust
+Exec=arus
+Icon=arusinos
+Categories=Network;WebBrowser;
+Terminal=false

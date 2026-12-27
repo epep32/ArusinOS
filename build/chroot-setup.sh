@@ -8,6 +8,10 @@ export NEEDRESTART_MODE=a
 # jangan start service di dalam chroot (postinst lightdm/dbus bisa gagal)
 printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d
 chmod +x /usr/sbin/policy-rc.d
+# skrip overlay harus bisa dieksekusi (snapshot push tidak selalu
+# mempertahankan bit executable)
+chmod +x /usr/local/bin/arusinos-wallpaper-default \
+         /usr/local/bin/arusinos-install-arus 2>/dev/null || true
 
 cat > /etc/apt/sources.list <<EOF
 deb http://archive.ubuntu.com/ubuntu $SUITE main universe multiverse

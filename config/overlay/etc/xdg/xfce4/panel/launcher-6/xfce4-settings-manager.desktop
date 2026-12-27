@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Pengaturan
+Exec=xfce4-settings-manager
+Icon=org.xfce.settings.manager
+Categories=Settings;
+Terminal=false

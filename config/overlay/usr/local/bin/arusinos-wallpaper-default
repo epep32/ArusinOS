@@ -1,0 +1,65 @@
+#!/bin/sh
+# Wallpaper bawaan ArusinOS, dipasang sekali saat login pertama.
+#
+# Kenapa perlu skrip ini: xfdesktop menyimpan wallpaper per nama
+# monitor (/backdrop/screen0/monitor<konektor>/workspace0/last-image),
+# dan nama konektor beda di tiap mesin (eDP-1, HDMI-1, LVDS-1, ...).
+# Config bawaan di /etc/xdg cuma bisa menebak nama, jadi di sini
+# monitor yang benar-benar terhubung dideteksi lalu wallpaper
+# dipasang ke nama yang persis dipakai xfdesktop.
+#
+# Jalan sekali saja: sesudah berhasil, file penanda dibuat dan
+# wallpaper pilihan pengguna sesudahnya tidak ditimpa lagi.
+# Di sesi live home-nya baru tiap boot, jadi selalu terpasang.
+
+IMG=/usr/share/backgrounds/arusinos/wallpaper.png
+MARK="$HOME/.config/arusinos-wallpaper-applied"
+
+[ -f "$IMG" ] || exit 0
+[ -f "$MARK" ] && exit 0
+command -v xfconf-query >/dev/null 2>&1 || exit 0
+
+# tunggu xfdesktop/xfconf siap, maksimal sekitar 10 detik
+i=0
+while [ $i -lt 20 ]; do
+    xfconf-query -c xfce4-desktop -l >/dev/null 2>&1 && break
+    i=$((i + 1)); sleep 0.5
+done
+
+pasang() {
+    # $1 = nama properti monitor, mis. monitoreDP-1
+    w=0
+    while [ $w -lt 4 ]; do
+        base="/backdrop/screen0/$1/workspace$w"
+        xfconf-query -c xfce4-desktop -p "$base/last-image" \
+            -n -t string -s "$IMG" 2>/dev/null
+        xfconf-query -c xfce4-desktop -p "$base/image-style" \
+            -n -t int -s 5 2>/dev/null
+        xfconf-query -c xfce4-desktop -p "$base/color-style" \
+            -n -t int -s 0 2>/dev/null
+        w=$((w + 1))
+    done
+}
+
+# 1) monitor yang sudah dikenal xfconf (jalur paling persis)
+for prop in $(xfconf-query -c xfce4-desktop -l 2>/dev/null \
+              | sed -n 's|^/backdrop/screen0/\([^/]*\)/.*|\1|p' | sort -u); do
+    pasang "$prop"
+done
+
+# 2) konektor yang terhubung menurut xrandr, dua bentuk nama
+if command -v xrandr >/dev/null 2>&1; then
+    for mon in $(xrandr --query 2>/dev/null \
+                 | awk '$2 == "connected" {print $1}'); do
+        pasang "monitor$mon"
+        pasang "$mon"
+    done
+fi
+
+# 3) nama generik lama, buat jaga-jaga
+pasang monitor0
+
+xfdesktop --reload >/dev/null 2>&1 || true
+mkdir -p "$(dirname "$MARK")"
+touch "$MARK"
+exit 0

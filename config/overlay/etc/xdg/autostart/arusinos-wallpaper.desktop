@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpaper Bawaan ArusinOS
+Comment=Memasang wallpaper 4 garis aliran teal saat login pertama
+Exec=sh /usr/local/bin/arusinos-wallpaper-default
+Icon=arusinos
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=XFCE;
+NoDisplay=true

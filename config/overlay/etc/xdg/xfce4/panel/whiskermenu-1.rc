@@ -1,12 +1,14 @@
 button-title=ArusinOS
 button-icon=arusinos
-button-single-row=false
+button-single-row=true
 show-button-title=true
 show-button-icon=true
-menu-width=420
-menu-height=520
+menu-width=460
+menu-height=560
 menu-opacity=100
 item-icon-size=2
 category-icon-size=1
 show-confirmation-dialog=false
 hover-switch-category=true
+show-recent=true
+recent-items-max=10
